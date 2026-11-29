@@ -10,7 +10,7 @@ const mode = process.argv[2] || 'preview';
   console.log('duração', total.toFixed(1), 's');
   if (mode === 'preview') {
     fs.mkdirSync('preview', { recursive: true });
-    for (const t of [1, 6, 14, 25, 33, total - 4, total - 1]) {
+    for (const t of [1, 5, 12, 40, 90, total - 6, total - 0.5]) {
       await p.evaluate(t => render(t), t);
       await p.screenshot({ path: `preview/t${t.toFixed(0)}.png`, scale: 'css' });
     }
