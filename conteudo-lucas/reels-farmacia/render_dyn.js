@@ -16,7 +16,8 @@ fs.writeFileSync(S+'/dyn.html', html);
     for (const t of ts) { await p.evaluate(([t,f]) => window.render(t,f), [t, fr(t)]); await p.screenshot({ path: `${S}/prev_${t}.jpg`, type:'jpeg', quality:80 }); }
   } else {
     const n = Math.round(total*30);
-    for (let i = 0; i < n; i++) { const t = i/30; await p.evaluate(([t,f]) => window.render(t,f), [t, fr(t)]); await p.screenshot({ path: `${S}/out/o${String(i).padStart(5,'0')}.jpg`, type:'jpeg', quality:90 }); if (i%300==0) console.log(i,'/',n); }
+    const i0 = mode==='range'?+process.argv[3]:0, i1 = mode==='range'?+process.argv[4]:n;
+    for (let i = i0; i < i1; i++) { const t = i/30; await p.evaluate(([t,f]) => window.render(t,f), [t, fr(t)]); await p.screenshot({ path: `${S}/out/o${String(i).padStart(5,'0')}.jpg`, type:'jpeg', quality:90 }); if (i%300==0) console.log(i,'/',n); }
   }
   await b.close();
 })();

@@ -44,7 +44,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .card{position:absolute;background:#080808;border:4px solid #FFC400;border-radius:26px;color:#fff;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.6)}
 .stamp{position:absolute;border:12px solid #ff3b30;color:#ff3b30;font-weight:900;font-size:120px;padding:10px 40px;border-radius:20px;letter-spacing:4px}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-.cbox{position:absolute;left:70px;right:70px;top:1000px;height:150px;background:#fff;border-radius:75px;display:flex;align-items:center;gap:24px;padding:0 30px;color:#111;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.cbox{position:absolute;left:70px;right:70px;top:320px;height:150px;background:#fff;border-radius:75px;display:flex;align-items:center;gap:24px;padding:0 30px;color:#111;box-shadow:0 14px 40px rgba(0,0,0,.55)}
 </style></head><body>
 <div id="stage">
   <img id="bg">
@@ -61,8 +61,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
   <div id="n3" class="numbig" style="left:415px;top:260px;width:250px;height:250px;font-size:170px">3</div>
   <div id="pct" class="stk" style="left:640px;top:330px;font-size:110px">+30%<div style="font-size:30px;margin-top:6px">FATURAMENTO</div></div>
   <div id="est" class="strip" style="left:110px;top:360px;background:#fff">📦 + giro de estoque</div>
-  <div id="cbox" class="cbox"><div style="width:90px;height:90px;border-radius:50%;background:#FFC400;flex:0 0 90px;display:grid;place-items:center;font-size:44px">🙋</div><div id="ctext" style="flex:1;font-size:52px;font-weight:800">|</div><div style="color:#0095f6;font-weight:800;font-size:40px">Publicar</div></div>
-  <div id="sent" class="stk" style="left:300px;top:840px;font-size:44px;background:#25d366;color:#fff">✓ comentário enviado</div>
+  <div id="cbox" class="cbox" data-d="flex"><div style="width:90px;height:90px;border-radius:50%;background:#FFC400;flex:0 0 90px;display:grid;place-items:center;font-size:44px">🙋</div><div id="ctext" style="flex:1;min-width:0;font-size:52px;font-weight:800;white-space:nowrap;overflow:hidden">|</div><div style="color:#0095f6;font-weight:800;font-size:40px">Publicar</div></div>
+  <div id="sent" class="stk" style="left:300px;top:500px;font-size:44px;background:#25d366;color:#fff">✓ comentário enviado</div>
 
   <!-- CUT 1: hook whatsapp list -->
   <div id="cw1" class="cut"><div class="wa"><div class="wahead">Conversas</div><div id="walist" style="position:absolute;left:0;right:0;top:330px"></div></div>
@@ -117,7 +117,7 @@ $("walist").innerHTML=h;
 const chat=[["Oi, tem fralda P? 👶","09:12"],["Vocês entregam no Jardim Soares?","09:13"],["Quero o combo de R$ 20","09:13"],["Tem dipirona em gota?","09:14"],["Vi o anúncio, ainda tem a promoção?","09:15"]];
 $("bubs").innerHTML=chat.map((c,i)=>`<div class="bub" id="bb${i}" >${c[0]}<small>${c[1]}</small></div>`).join("");
 function fmt(s){return s.replace(/R\$ /g,"R$ ").replace(/(\d) mil/g,"$1 mil");}
-function show(id,o,tf){const e=$(id);e.style.display=o>0?"block":"none";if(o>0){e.style.opacity=Math.min(1,o*1.2);if(tf!==undefined)e.style.transform=tf;}}
+function show(id,o,tf){const e=$(id);e.style.display=o>0?(e.dataset.d||"block"):"none";if(o>0){e.style.opacity=Math.min(1,o*1.2);if(tf!==undefined)e.style.transform=tf;}}
 function popT(t,a,rot=0){const s=back((t-a)/.35);return `scale(${s}) rotate(${rot}deg)`;}
 window.render=async function(t,frameSrc){
   const bg=$("bg"); if(frameSrc){bg.src=frameSrc; await bg.decode();}
@@ -151,7 +151,7 @@ window.render=async function(t,frameSrc){
   show("n3",win(t,32.85,33.73,.05,.15),popT(t,32.85));
   show("pct",win(t,42.05,45.26),popT(t,42.05,-5));
   show("est",win(t,45.35,48.86),popT(t,45.35,-3));
-  const cb=win(t,49.2,54.22);show("cbox",cb,`translateY(${(1-eo((t-49.2)/.35))*200}px)`);
+  const cb=win(t,49.2,54.22);show("cbox",cb,`translateY(${-(1-eo((t-49.2)/.35))*200}px)`);
   if(cb>0){const word="FARMÁCIA",n=Math.max(0,Math.min(word.length,Math.floor((t-50.0)/.2)+1));$("ctext").textContent=(t<50?"":word.slice(0,n))+((Math.floor(t*2)%2&&t<52)?"|":"");}
   show("sent",win(t,52.1,54.22),popT(t,52.1));
   // caption
