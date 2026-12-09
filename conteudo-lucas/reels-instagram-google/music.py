@@ -1,5 +1,5 @@
 import numpy as np, wave, sys
-SR=44100; D=70.2; BPM=96; beat=60/BPM
+SR=44100; D=66.4; BPM=96; beat=60/BPM
 n=int(SR*D); out=np.zeros(n); rng=np.random.default_rng(3)
 def note(f,d,amp):
     t=np.arange(int(SR*d))/SR

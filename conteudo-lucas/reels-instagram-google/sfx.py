@@ -1,5 +1,5 @@
 import numpy as np, wave, sys
-SR=44100; TOTAL=69.2
+SR=44100; TOTAL=65.4
 out=np.zeros(int(SR*(TOTAL+1)))
 rng=np.random.default_rng(7)
 def t_(d): return np.arange(int(SR*d))/SR
@@ -40,16 +40,16 @@ def chime():
 def add(sig,at,g=1.0):
     s=int(at*SR); e=min(len(out),s+len(sig)); out[s:e]+=sig[:e-s]*g
 W=whoosh(0.5)
-for at in [2.1,4.6,11.8,14.2,16.55,20.42,26.52,31.44,34.64,41.38,45.55,48.48,56.92,63.45]: add(W,at,0.9)
-for at in [5.03,7.91,10.1,11.07,15.09,21.11,25.55,34.8,36.5,38.38,39.68,43.3,46.6,58.62,59.83,61.33,64.89]: add(pop(),at)
+for at in [2.1,4.6,11.8,14.2,16.55,20.42,26.52,31.44,34.64,41.72,44.67,53.11,59.64]: add(W,at,0.9)
+for at in [5.03,7.91,10.1,11.07,15.09,21.11,25.55,34.8,36.36,37.58,38.84,42.98,54.81,56.02,57.52,61.08]: add(pop(),at)
 for k in range(15): add(click(),2.55+k*0.09)
 for k in range(27): add(click(),27.64+k/19)
 add(ding(1568,0.6),29.1,0.8); add(coin(),29.85,0.8)
 add(chime(),19.9,0.8)
 add(riser(1.4),31.64,0.7); add(hit(),33.04,0.9)
-for at in [51.02,52.51,54.2,56.23]: add(ding(1319,0.6),at,0.9)
-add(hit(),46.79,0.5); add(chime(),46.85,0.7)
-add(coin(),64.11,0.8)
+for at in [47.21,48.7,50.39,52.42]: add(ding(1319,0.6),at,0.9)
+add(hit(),43.57,0.5); add(chime(),43.63,0.7)
+add(coin(),60.3,0.8)
 out=np.clip(out,-1,1)
 w=wave.open(sys.argv[1],'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((out*32767).astype(np.int16).tobytes()); w.close(); print("ok")

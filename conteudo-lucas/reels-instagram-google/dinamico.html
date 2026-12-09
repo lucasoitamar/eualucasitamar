@@ -142,10 +142,10 @@ window.render=async function(t,frameSrc){
   const bg=$("bg"); if(frameSrc){bg.src=frameSrc; await bg.decode();}
   let si=segs.findIndex(s=>t>=s[0]&&t<s[1]); if(si<0)si=segs.length-1;
   let sc=[1,1.12][si%2], sx=0, sy=0;
-  for(const p of [4.73,20.54,31.56,41.5,57.04]){if(t>=p&&t<p+.5)sc+=.10*(1-eo((t-p)/.5));}
+  for(const p of [4.73,20.54,31.56,53.23]){if(t>=p&&t<p+.5)sc+=.10*(1-eo((t-p)/.5));}
   if(t>=33.04&&t<34.76){sc+=.2*(1-eo((t-33.04)/.9));const k=Math.max(0,1-(t-33.04)/.5);sx=Math.sin(t*90)*22*k;sy=Math.cos(t*77)*18*k;}
   bg.style.transform=`translate(${sx}px,${sy}px) scale(${sc})`;
-  let fl=0;for(const p of [4.73,20.54,57.04]){if(t>=p&&t<p+.18)fl=Math.max(fl,.7*(1-(t-p)/.18));}
+  let fl=0;for(const p of [4.73,20.54,53.23]){if(t>=p&&t<p+.18)fl=Math.max(fl,.7*(1-(t-p)/.18));}
   $("flash").style.opacity=fl;
   const cw=(id,a,b)=>{const o=(t>=a&&t<b)?1:0;$(id).style.display=o?"block":"none";return o;};
   // CUT1
@@ -177,19 +177,19 @@ window.render=async function(t,frameSrc){
     const q=$("aqui"); q.style.display=t>=29.85?"block":"none"; q.style.transform=popT(t,29.85,-3);
   }
   // CUT5
-  if(cw("cw5",34.76,41.5)){
+  if(cw("cw5",34.76,41.84)){
     $("g5").style.transform=`translateY(${((t*30)%60)}px)`;
     $("t5").style.transform=`rotate(-2deg) scale(${back((t-34.76)/.3)})`;
-    show("cA",t>=34.8?1:0,`translateX(${(1-eo((t-34.8)/.35))*-1100}px)`); $("cA2").style.opacity=t>=36.5?eo((t-36.5)/.3):0;
-    show("cB",t>=38.38?1:0,`translateX(${(1-eo((t-38.38)/.35))*1100}px)`); $("cB2").style.opacity=t>=39.68?eo((t-39.68)/.3):0;
+    show("cA",t>=34.8?1:0,`translateX(${(1-eo((t-34.8)/.35))*-1100}px)`); $("cA2").style.opacity=t>=36.36?eo((t-36.36)/.3):0;
+    show("cB",t>=37.58?1:0,`translateX(${(1-eo((t-37.58)/.35))*1100}px)`); $("cB2").style.opacity=t>=38.84?eo((t-38.84)/.3):0;
   }
-  if(cw("cw7",45.65,48.6)){
-    const k=eo((t-45.75)/.9); $("m1").style.left=(-320+(400)*k)+"px"; $("m2").style.left=(1100-(400)*k)+"px";
-    show("mplus",t>=46.6?1:0,popT(t,46.6)); show("mres",t>=46.79?1:0,popT(t,46.79,-3));
+  if(cw("cw7",41.84,44.79)){
+    const k=eo((t-41.95)/.9); $("m1").style.left=(-320+(400)*k)+"px"; $("m2").style.left=(1100-(400)*k)+"px";
+    show("mplus",t>=42.98?1:0,popT(t,42.98)); show("mres",t>=43.57?1:0,popT(t,43.57,-3));
   }
   // CUT6
-  if(cw("cw6",48.6,57.04)){
-    [[49.78,51.02],[51.75,52.51],[53.59,54.2],[55.15,56.23]].forEach(([a,c],i)=>{const e=$("k"+i);e.style.display=t>=a?"flex":"none";e.style.transform=`translateX(${(1-eo((t-a)/.3))*-1100}px)`;const x=$("x"+i);const on=t>=c;x.style.background=on?"#FFC400":"transparent";x.textContent=on?"✓":"";x.style.transform=`scale(${on?back((t-c)/.25):1})`;});
+  if(cw("cw6",44.79,53.23)){
+    [[45.97,47.21],[47.94,48.7],[49.78,50.39],[51.34,52.42]].forEach(([a,c],i)=>{const e=$("k"+i);e.style.display=t>=a?"flex":"none";e.style.transform=`translateX(${(1-eo((t-a)/.3))*-1100}px)`;const x=$("x"+i);const on=t>=c;x.style.background=on?"#FFC400":"transparent";x.textContent=on?"✓":"";x.style.transform=`scale(${on?back((t-c)/.25):1})`;});
   }
   // floating
   show("neq",win(t,5.03,7.85),popT(t,5.03,-3));
@@ -199,16 +199,15 @@ window.render=async function(t,frameSrc){
   show("pesq",win(t,21.11,25.4),popT(t,21.11,-3));
   show("agora",win(t,25.55,26.64),popT(t,25.55,4));
   show("imp",win(t,33.04,34.76,.05,.15),`rotate(-4deg) scale(${1+1.2*(1-eo((t-33.04)/.22))})`);
-  show("quem",win(t,43.3,45.65),popT(t,43.3,-2));
-  show("seu",win(t,58.62,59.83),popT(t,58.62,-3));
-  show("antes",win(t,59.83,61.3),popT(t,59.83,2));
-  show("obj",win(t,61.33,63.55),popT(t,61.33,-3));
-  const sv=win(t,63.6,69.12);show("save",sv,`translateY(${-(1-eo((t-63.6)/.35))*220}px)`);
-  if(sv>0){const k=eo((t-64.11)/.25);$("bmf").setAttribute("opacity",t>=64.11?1:0);$("bmf").setAttribute("transform",`translate(45 55) scale(${t>=64.11?back((t-64.11)/.3):0}) translate(-45 -55)`);}
-  show("cons",win(t,64.89,69.12),`rotate(-2deg) ${popT(t,64.89)}`);
+  show("seu",win(t,54.81,56.02),popT(t,54.81,-3));
+  show("antes",win(t,56.02,57.49),popT(t,56.02,2));
+  show("obj",win(t,57.52,59.74),popT(t,57.52,-3));
+  const sv=win(t,59.79,65.31);show("save",sv,`translateY(${-(1-eo((t-59.79)/.35))*220}px)`);
+  if(sv>0){const k=eo((t-60.3)/.25);$("bmf").setAttribute("opacity",t>=60.3?1:0);$("bmf").setAttribute("transform",`translate(45 55) scale(${t>=60.3?back((t-60.3)/.3):0}) translate(-45 -55)`);}
+  show("cons",win(t,61.08,65.31),`rotate(-2deg) ${popT(t,61.08)}`);
   // caption
   const c=TL.caps.find(c=>t>=c[0]&&t<c[1]);
-  const hide=(t<4.73)||(t>=26.64&&t<31.56)||(t>=48.6&&t<57.04)||(t>=45.65&&t<48.6);
+  const hide=(t<4.73)||(t>=26.64&&t<31.56)||(t>=44.79&&t<53.23)||(t>=41.84&&t<44.79);
   $("cap").innerHTML=(c&&!hide)?`<span class="p">${fmt(c[2])}</span>`:"";
 };
 </script></body></html>
