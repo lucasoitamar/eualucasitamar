@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels Farmácia Dinâmico</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Montserrat,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 42%}
+.abs{position:absolute}
+.cut{position:absolute;inset:0;background:#080808;display:none;overflow:hidden}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,196,0,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,196,0,.07) 2px,transparent 2px);background-size:60px 60px}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,0,.22),transparent 65%)}
+.strip{position:absolute;background:#f4f1ea;color:#111;font-family:"Courier Prime",monospace;font-weight:700;font-size:58px;padding:6px 22px;box-shadow:0 6px 18px rgba(0,0,0,.5);white-space:nowrap}
+.y{color:#FFC400}
+/* captions */
+#cap{position:absolute;left:60px;right:60px;top:1280px;text-align:center;font-weight:800;font-size:54px;line-height:1.2;text-shadow:0 4px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
+#cap span.p{background:rgba(8,8,8,.62);padding:6px 18px;border-radius:14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#cap y{color:#FFC400}
+#cap n{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#FFC400;color:#080808;margin-right:10px;font-size:40px;font-weight:900;text-shadow:none;vertical-align:middle}
+/* whatsapp list */
+.wa{position:absolute;left:0;right:0;top:0;bottom:0;background:#0b141a}
+.wahead{position:absolute;left:0;right:0;top:0;height:330px;background:#1f2c34;z-index:2;padding:190px 50px 0;font-size:56px;font-weight:700}
+.row{height:150px;display:flex;align-items:center;gap:30px;padding:0 50px;border-bottom:1px solid rgba(255,255,255,.06)}
+.av{width:100px;height:100px;border-radius:50%;flex:0 0 100px;display:grid;place-items:center;font-size:44px;font-weight:800;color:#0b141a}
+.rt{flex:1;min-width:0}.rn{font-size:40px;font-weight:700}.rm{font-size:34px;color:#8696a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.rr{text-align:right}.rtime{font-size:28px;color:#25d366;font-weight:600}.badge{display:inline-grid;place-items:center;min-width:48px;height:48px;border-radius:24px;background:#25d366;color:#0b141a;font-size:28px;font-weight:800;margin-top:8px;padding:0 10px}
+.counter{position:absolute;left:90px;right:90px;top:620px;background:#080808;border:5px solid #FFC400;border-radius:40px;padding:50px 40px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.7);z-index:3}
+.counter .num{font-size:230px;font-weight:900;color:#FFC400;line-height:1;letter-spacing:-6px}
+.counter .lb{font-size:54px;font-weight:800;margin-top:10px}
+.counter .sb{font-size:40px;color:#c7c7c7;font-weight:600;margin-top:8px}
+/* ad mock */
+.ig{position:absolute;left:90px;right:90px;top:330px;background:#fff;color:#111;border-radius:34px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.ighead{display:flex;align-items:center;gap:20px;padding:26px 30px}.igav{width:80px;height:80px;border-radius:50%;background:#FFC400;display:grid;place-items:center;font-size:40px}
+.igimg{height:640px;background:linear-gradient(140deg,#FFC400,#FFB000);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#080808}
+.igbtn{background:#25d366;color:#fff;font-weight:800;font-size:40px;padding:28px 30px;display:flex;justify-content:space-between}
+.numbig{position:absolute;width:190px;height:190px;border-radius:50%;background:#FFC400;color:#080808;font-weight:900;font-size:130px;display:grid;place-items:center;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+/* chat */
+.chat{position:absolute;inset:0;background:#0b141a}
+.chathead{position:absolute;left:0;right:0;top:0;height:330px;background:#1f2c34;display:flex;align-items:flex-end;gap:26px;padding:0 40px 40px}
+.bub{position:relative;max-width:820px;background:#202c33;color:#e9edef;font-size:46px;font-weight:500;padding:24px 30px 18px;border-radius:0 28px 28px 28px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.bub small{display:block;text-align:right;font-size:26px;color:#8696a0;margin-top:6px}
+/* sticker */
+.stk{position:absolute;background:#FFC400;color:#080808;font-weight:900;border-radius:22px;padding:20px 30px;box-shadow:0 14px 40px rgba(0,0,0,.55);text-align:center;line-height:1.05}
+.card{position:absolute;background:#080808;border:4px solid #FFC400;border-radius:26px;color:#fff;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.stamp{position:absolute;border:12px solid #ff3b30;color:#ff3b30;font-weight:900;font-size:120px;padding:10px 40px;border-radius:20px;letter-spacing:4px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.cbox{position:absolute;left:70px;right:70px;top:1000px;height:150px;background:#fff;border-radius:75px;display:flex;align-items:center;gap:24px;padding:0 30px;color:#111;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+</style></head><body>
+<div id="stage">
+  <img id="bg">
+  <!-- floating elements -->
+  <div id="price" class="stk" style="left:620px;top:330px;font-size:70px">R$ 3,84<div style="font-size:30px;font-weight:800;margin-top:6px">POR CONVERSA</div></div>
+  <div id="pin" class="stk" style="left:70px;top:350px;font-size:44px;background:#fff">📍 Barretos-SP<div style="font-size:28px;font-weight:700;margin-top:6px;color:#555">farmácia de bairro</div></div>
+  <div id="prod1" class="card" style="left:70px;top:300px;width:300px;padding:26px 10px"><div style="font-size:70px">💊</div><div style="font-weight:900;font-size:40px;margin-top:8px">COMBO</div><div class="y" style="font-weight:900;font-size:62px">R$ 20</div></div>
+  <div id="prod2" class="card" style="left:710px;top:300px;width:300px;padding:26px 10px"><div style="font-size:70px">🍼</div><div style="font-weight:900;font-size:40px;margin-top:8px">LINHA</div><div class="y" style="font-weight:900;font-size:62px">BEBÊ</div></div>
+  <div id="d1" class="strip" style="left:60px;top:330px">Black Friday</div>
+  <div id="d2" class="strip" style="left:560px;top:420px">Outubro Rosa</div>
+  <div id="d3" class="strip" style="left:200px;top:520px;background:#FFC400">+ oferta clara</div>
+  <div id="n2" class="numbig" style="left:445px;top:300px">2</div>
+  <div id="x2" class="stk" style="left:300px;top:330px;font-size:150px;padding:20px 60px">2X<div style="font-size:40px">MAIS CARO</div></div>
+  <div id="n3" class="numbig" style="left:415px;top:260px;width:250px;height:250px;font-size:170px">3</div>
+  <div id="pct" class="stk" style="left:640px;top:330px;font-size:110px">+30%<div style="font-size:30px;margin-top:6px">FATURAMENTO</div></div>
+  <div id="est" class="strip" style="left:110px;top:360px;background:#fff">📦 + giro de estoque</div>
+  <div id="cbox" class="cbox"><div style="width:90px;height:90px;border-radius:50%;background:#FFC400;flex:0 0 90px;display:grid;place-items:center;font-size:44px">🙋</div><div id="ctext" style="flex:1;font-size:52px;font-weight:800">|</div><div style="color:#0095f6;font-weight:800;font-size:40px">Publicar</div></div>
+  <div id="sent" class="stk" style="left:300px;top:840px;font-size:44px;background:#25d366;color:#fff">✓ comentário enviado</div>
+
+  <!-- CUT 1: hook whatsapp list -->
+  <div id="cw1" class="cut"><div class="wa"><div class="wahead">Conversas</div><div id="walist" style="position:absolute;left:0;right:0;top:330px"></div></div>
+    <div class="counter" id="ctr"><div class="num" id="ctrn">0</div><div class="lb">conversas no <span class="y">WhatsApp</span></div><div class="sb">em 90 dias • farmácia de bairro</div></div></div>
+  <!-- CUT 2: ad mock -->
+  <div id="cw2" class="cut"><div class="grid"></div><div class="glow" style="left:90px;top:400px"></div>
+    <div class="ig" id="ig"><div class="ighead"><div class="igav">💊</div><div><div style="font-weight:800;font-size:36px">farmaciadobairro</div><div style="font-size:28px;color:#777">Patrocinado</div></div></div>
+      <div class="igimg"><div style="font-size:150px">💊🧴</div><div style="font-weight:900;font-size:110px;line-height:1">COMBO</div><div style="font-weight:900;font-size:190px;line-height:1;letter-spacing:-6px">R$ 20</div><div style="font-weight:800;font-size:40px;margin-top:10px">entrega no seu bairro</div></div>
+      <div class="igbtn"><span>Enviar mensagem</span><span>➜</span></div></div>
+    <div id="n1" class="numbig" style="left:60px;top:250px">1</div></div>
+  <!-- CUT 3: post bonito -->
+  <div id="cw3" class="cut"><div class="grid"></div>
+    <div id="s1" class="strip" style="left:120px;top:440px;font-size:80px">post bonito</div>
+    <div id="s2" class="strip" style="left:300px;top:600px;font-size:80px">sem preço</div>
+    <div id="s3" class="strip" style="left:170px;top:760px;font-size:80px">sem oferta</div>
+    <div id="st1" class="stamp" style="left:190px;top:930px">NÃO VENDE</div></div>
+  <!-- CUT 4: chart -->
+  <div id="cw4" class="cut"><div class="grid"></div><div class="glow" style="left:300px;top:500px"></div>
+    <div class="strip" style="left:90px;top:330px;font-size:64px">custo por conversa</div>
+    <div class="abs" style="left:90px;top:540px;font-size:50px;font-weight:800">Black Friday <span style="font-size:34px;color:#c7c7c7">(com oferta)</span></div>
+    <div id="b1" class="abs" style="left:90px;top:620px;height:150px;background:#FFC400;border-radius:18px;color:#080808;font-weight:900;font-size:80px;display:flex;align-items:center;padding-left:30px;white-space:nowrap">R$ 2,71</div>
+    <div class="abs" style="left:90px;top:850px;font-size:50px;font-weight:800">Outubro Rosa <span style="font-size:34px;color:#c7c7c7">(só tema)</span></div>
+    <div id="b2" class="abs" style="left:90px;top:930px;height:150px;background:#5a5a5a;border-radius:18px;color:#fff;font-weight:900;font-size:80px;display:flex;align-items:center;padding-left:30px;white-space:nowrap">R$ 5,30</div></div>
+  <!-- CUT 5: chat -->
+  <div id="cw5" class="cut"><div class="chat"><div class="chathead"><div style="width:100px;height:100px;border-radius:50%;background:#FFC400;display:grid;place-items:center;font-size:50px">💊</div><div><div style="font-size:46px;font-weight:700">Farmácia do Bairro</div><div style="font-size:30px;color:#8696a0">online</div></div></div><div id="bubs" style="position:absolute;top:370px;left:50px;right:50px;display:flex;flex-direction:column;gap:24px;align-items:flex-start"></div></div>
+    <div id="bal" class="strip" style="left:200px;top:1320px;font-size:74px;background:#FFC400">o novo balcão</div></div>
+  <!-- CUT 6: revenue -->
+  <div id="cw6" class="cut"><div class="grid"></div><div class="glow" style="left:100px;top:300px"></div>
+    <div class="strip" style="left:90px;top:330px;font-size:64px">faturamento mensal</div>
+    <div class="abs" style="left:0;right:0;top:500px;text-align:center"><div id="rev" style="font-size:190px;font-weight:900;color:#FFC400;letter-spacing:-6px">R$ 200 mil</div></div>
+    <svg class="abs" style="left:90px;top:760px" width="900" height="400" viewBox="0 0 900 400"><path id="ln" d="M0 340 L180 320 L360 300 L540 230 L720 150 L900 40" fill="none" stroke="#FFC400" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1200" stroke-dashoffset="1200"/><line x1="0" y1="390" x2="900" y2="390" stroke="rgba(255,255,255,.2)" stroke-width="4"/></svg></div>
+
+  <div id="cap"></div>
+  <div id="flash"></div>
+</div>
+<script>
+const CAPS = __CAPS__;
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const win=(t,a,b,fi=.2,fo=.15)=>(t<a||t>b)?0:Math.min(cl((t-a)/fi),cl((b-t)/fo));
+const $=id=>document.getElementById(id);
+// timeline
+let segs=[],capItems=[],acc=0;
+for(const [a,b,parts] of CAPS){const d=b-a;segs.push([acc,acc+d]);parts.forEach((p,i)=>capItems.push([acc+d*i/parts.length,acc+d*(i+1)/parts.length,p]));acc+=d;}
+window.TOTAL=acc;
+// build whatsapp list
+const names=["Maria","João","Ana Paula","Carlos","Dona Cida","Rafael","Juliana","Seu Antônio","Fernanda","Lucas","Patrícia","Marcos","Beatriz","Pedro","Cláudia","Rodrigo","Camila","Zé","Renata","Tiago","Larissa","Paulo","Bruna","Edson"];
+const msgs=["Oi, tem dipirona?","Vocês entregam no Jardim?","Quero o combo de R$ 20","Tem fralda P?","Até que horas abre hoje?","Vi o anúncio da Black Friday","Quanto tá o protetor?","Pode separar pra mim?","Tem a linha bebê ainda?","Faz entrega agora?"];
+const cols=["#FFC400","#25d366","#53bdeb","#ff8a65","#ce93d8","#ffd54f"];
+let h="";for(let i=0;i<60;i++){h+=`<div class="row"><div class="av" style="background:${cols[i%6]}">${names[i%names.length][0]}</div><div class="rt"><div class="rn">${names[i%names.length]}</div><div class="rm">${msgs[(i*3)%msgs.length]}</div></div><div class="rr"><div class="rtime">${9+(i%9)}:${String((i*7)%60).padStart(2,"0")}</div><div class="badge">${1+(i*5)%7}</div></div></div>`;}
+$("walist").innerHTML=h;
+const chat=[["Oi, tem fralda P? 👶","09:12"],["Vocês entregam no Jardim Soares?","09:13"],["Quero o combo de R$ 20","09:13"],["Tem dipirona em gota?","09:14"],["Vi o anúncio, ainda tem a promoção?","09:15"]];
+$("bubs").innerHTML=chat.map((c,i)=>`<div class="bub" id="bb${i}" >${c[0]}<small>${c[1]}</small></div>`).join("");
+function fmt(s){return s.replace(/R\$ /g,"R$ ").replace(/(\d) mil/g,"$1 mil");}
+function show(id,o,tf){const e=$(id);e.style.display=o>0?"block":"none";if(o>0){e.style.opacity=Math.min(1,o*1.2);if(tf!==undefined)e.style.transform=tf;}}
+function popT(t,a,rot=0){const s=back((t-a)/.35);return `scale(${s}) rotate(${rot}deg)`;}
+window.render=async function(t,frameSrc){
+  const bg=$("bg"); if(frameSrc){bg.src=frameSrc; await bg.decode();}
+  // zoom per segment + punches
+  let si=segs.findIndex(s=>t>=s[0]&&t<s[1]); if(si<0)si=segs.length-1;
+  let sc=[1,1.17][si%2]; let sx=0,sy=0;
+  for(const p of [8.76,16.75,32.81,48.86]){if(t>=p&&t<p+.5)sc+=.10*(1-eo((t-p)/.5));}
+  if(t>=31.42&&t<32.81){sc+=.22*(1-eo((t-31.42)/.9));const k=Math.max(0,1-(t-31.42)/.5);sx=Math.sin(t*90)*22*k;sy=Math.cos(t*77)*18*k;}
+  bg.style.transform=`translate(${sx}px,${sy}px) scale(${sc})`;
+  // flash
+  let fl=0;for(const p of [8.76,16.75,32.81]){if(t>=p&&t<p+.18)fl=Math.max(fl,.75*(1-(t-p)/.18));}
+  $("flash").style.opacity=fl;
+  // cutaways
+  const cw=(id,a,b)=>{const o=(t>=a&&t<b)?1:0;$(id).style.display=o?"block":"none";return o;};
+  if(cw("cw1",0,2.9)){$("walist").style.transform=`translateY(${-t*700}px)`;$("ctrn").textContent=Math.round(400+412*eo(t/1.6));$("ctr").style.transform=`scale(${1+0.06*Math.sin(Math.min(t,1.6)*Math.PI/1.6)})`;}
+  if(cw("cw2",8.76,11.74)){$("ig").style.transform=`translateY(${(1-eo((t-8.76)/.35))*900}px) rotate(${(1-eo((t-8.76)/.5))*-6}deg)`;$("n1").style.transform=popT(t,8.95);}
+  if(cw("cw3",14.25,16.75)){[["s1",14.3],["s2",14.65],["s3",15.0]].forEach(([id,a])=>{const e=$(id);e.style.display=t>=a?"block":"none";e.style.transform=`rotate(${id=="s2"?3:-2}deg) scale(${back((t-a)/.25)})`;});const e=$("st1");e.style.display=t>=15.5?"block":"none";e.style.transform=`rotate(-10deg) scale(${1+1.5*(1-eo((t-15.5)/.2))})`;}
+  if(cw("cw4",22.68,31.42)){$("b1").style.width=(90+330*eo((t-23.1)/.8))+"px";$("b2").style.width=(90+690*eo((t-27.05)/1.0))+"px";$("b2").style.opacity=t>=27.0?1:.25;}
+  if(cw("cw5",33.73,38.58)){chat.forEach((c,i)=>{const a=33.95+i*.62;const e=$("bb"+i);e.style.display=t>=a?"block":"none";e.style.transform=`scale(${back((t-a)/.25)})`;e.style.transformOrigin="0 0";});const b=$("bal");b.style.display=t>=36.25?"block":"none";b.style.transform=`rotate(-3deg) scale(${back((t-36.25)/.3)})`;}
+  if(cw("cw6",38.58,42.0)){const k=eo((t-39.0)/2.0);$("rev").textContent="R$ "+Math.round(200+60*k)+" mil";$("ln").style.strokeDashoffset=1200*(1-k);}
+  // floating
+  show("price",win(t,2.95,5.8),popT(t,2.95,-6));
+  show("pin",win(t,5.85,8.76),popT(t,5.85,4));
+  show("prod1",win(t,11.8,14.25),popT(t,11.8,-5));
+  show("prod2",win(t,12.15,14.25),popT(t,12.15,5));
+  show("n2",win(t,16.8,17.6,.05,.2),popT(t,16.8));
+  show("d1",win(t,17.7,22.68),popT(t,17.7,-3));
+  show("d2",win(t,18.3,22.68),popT(t,18.3,2));
+  show("d3",win(t,19.8,22.68),popT(t,19.8,-2));
+  show("x2",win(t,31.45,32.81,.05,.15),`rotate(-6deg) scale(${1+1.2*(1-eo((t-31.45)/.22))})`);
+  show("n3",win(t,32.85,33.73,.05,.15),popT(t,32.85));
+  show("pct",win(t,42.05,45.26),popT(t,42.05,-5));
+  show("est",win(t,45.35,48.86),popT(t,45.35,-3));
+  const cb=win(t,49.2,54.22);show("cbox",cb,`translateY(${(1-eo((t-49.2)/.35))*200}px)`);
+  if(cb>0){const word="FARMÁCIA",n=Math.max(0,Math.min(word.length,Math.floor((t-50.0)/.2)+1));$("ctext").textContent=(t<50?"":word.slice(0,n))+((Math.floor(t*2)%2&&t<52)?"|":"");}
+  show("sent",win(t,52.1,54.22),popT(t,52.1));
+  // caption
+  const c=capItems.find(c=>t>=c[0]&&t<c[1]);const hide=(t<2.9)||(t>=33.73&&t<38.58);$("cap").innerHTML=(c&&!hide)?`<span class="p">${fmt(c[2])}</span>`:"";
+};
+</script></body></html>
