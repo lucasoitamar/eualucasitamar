@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels Instagram vs Google</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Montserrat,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 35%}
+.abs{position:absolute}
+.cut{position:absolute;inset:0;background:#080808;display:none;overflow:hidden}
+.grid{position:absolute;inset:-60px;background-image:linear-gradient(rgba(255,196,0,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,196,0,.07) 2px,transparent 2px);background-size:60px 60px}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,0,.22),transparent 65%)}
+.strip{position:absolute;background:#f4f1ea;color:#111;font-family:"Courier Prime",monospace;font-weight:700;font-size:58px;padding:6px 22px;box-shadow:0 6px 18px rgba(0,0,0,.5);white-space:nowrap}
+.y{color:#FFC400}
+#cap{position:absolute;left:60px;right:60px;top:1280px;text-align:center;font-weight:800;font-size:54px;line-height:1.2;text-shadow:0 4px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
+#cap span.p{background:rgba(8,8,8,.62);padding:6px 18px;border-radius:14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#cap y{color:#FFC400}
+.stk{position:absolute;background:#FFC400;color:#080808;font-weight:900;border-radius:22px;padding:20px 30px;box-shadow:0 14px 40px rgba(0,0,0,.55);text-align:center;line-height:1.05;white-space:nowrap}
+.card{position:absolute;background:#080808;border:4px solid #FFC400;border-radius:30px;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+/* feed */
+.feed{position:absolute;inset:0;background:#000}
+.fhead{position:absolute;left:0;right:0;top:0;height:300px;background:#000;z-index:2;padding:200px 50px 0;font-size:54px;font-weight:800;border-bottom:1px solid #262626;display:flex;justify-content:space-between}
+.post{width:1080px;border-bottom:1px solid #262626}
+.ph{display:flex;align-items:center;gap:22px;padding:24px 40px;font-size:36px;font-weight:700}
+.pav{width:76px;height:76px;border-radius:50%;padding:5px;background:linear-gradient(45deg,#feda75,#d62976,#4f5bd5)}
+.pav div{width:100%;height:100%;border-radius:50%;background:#333;border:4px solid #000;display:grid;place-items:center;font-size:30px}
+.pimg{height:760px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;text-align:center}
+.pact{padding:22px 40px;font-size:48px;letter-spacing:18px}
+/* google */
+.gpage{position:absolute;inset:0;background:#fff;color:#202124}
+.gbar{position:absolute;left:60px;right:60px;top:330px;height:130px;border-radius:65px;background:#fff;box-shadow:0 4px 22px rgba(0,0,0,.22);display:flex;align-items:center;gap:26px;padding:0 44px;font-size:46px;font-weight:600;white-space:nowrap;overflow:hidden}
+.res{position:absolute;left:60px;right:60px;border-radius:26px;padding:30px 34px;background:#fff}
+.res .sp{font-size:30px;font-weight:800;color:#202124}
+.res .u{font-size:30px;color:#4d5156;margin-top:4px}
+.res .t{font-size:46px;color:#1a0dab;font-weight:600;line-height:1.15;margin-top:8px}
+.res .d{font-size:32px;color:#4d5156;margin-top:10px;line-height:1.3}
+.gl{height:26px;border-radius:13px;background:#e8eaed;margin-top:16px}
+/* checklist */
+.ck{position:absolute;left:80px;right:80px;height:140px;display:flex;align-items:center;gap:34px;background:#141414;border-radius:28px;padding:0 36px;font-size:54px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.box{width:84px;height:84px;border-radius:20px;border:6px solid #FFC400;flex:0 0 84px;display:grid;place-items:center;font-size:60px;font-weight:900;color:#080808}
+.save{position:absolute;left:90px;right:90px;top:320px;height:160px;background:#fff;border-radius:80px;display:flex;align-items:center;gap:30px;padding:0 40px;color:#111;box-shadow:0 14px 40px rgba(0,0,0,.55);font-size:58px;font-weight:900}
+.heart{position:absolute;font-size:80px}
+</style></head><body>
+<div id="stage">
+  <img id="bg">
+  <!-- floating -->
+  <div id="neq" class="stk" style="left:340px;top:320px;font-size:96px;padding:16px 44px">📱 ≠ 🔍</div>
+  <div id="inv" class="stk" style="left:250px;top:330px;font-size:64px">💰 onde investir?</div>
+  <div id="bIG" class="stk" style="left:60px;top:330px;font-size:52px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf);color:#fff">📸 Instagram</div>
+  <div id="bFB" class="stk" style="left:590px;top:330px;font-size:52px;background:#1877f2;color:#fff">👍 Facebook</div>
+  <div id="pesq" class="stk" style="left:60px;top:330px;font-size:54px;background:#fff">🔍 pesquisa</div>
+  <div id="agora" class="stk" style="left:470px;top:340px;font-size:52px">⏱ precisa AGORA</div>
+  <div id="imp" class="stk" style="left:150px;top:320px;font-size:84px;background:#ff3b30;color:#fff">⚠️ IMPORTANTE</div>
+  <div id="quem" class="stk" style="left:110px;top:330px;font-size:56px">🎯 quem já está procurando</div>
+  <div id="seu" class="stk" style="left:160px;top:330px;font-size:56px">depende do <span style="background:#080808;color:#FFC400;padding:0 14px;border-radius:10px">SEU</span> negócio</div>
+  <div id="antes" class="stk" style="left:200px;top:330px;font-size:56px;background:#fff">⚠️ antes de anunciar</div>
+  <div id="obj" class="stk" style="left:190px;top:330px;font-size:56px">🎯 defina o objetivo</div>
+  <div id="save" class="save" data-d="flex"><svg width="90" height="110" viewBox="0 0 90 110"><path d="M8 6h74v98L45 78 8 104z" fill="none" stroke="#111" stroke-width="9" stroke-linejoin="round"/><path id="bmf" d="M8 6h74v98L45 78 8 104z" fill="#FFC400" opacity="0"/></svg><div style="flex:1">SALVA ESTE VÍDEO</div></div>
+  <div id="cons" class="strip" style="left:230px;top:520px;font-size:54px;background:#FFC400">pra consultar depois 📌</div>
+
+  <!-- CUT 1: hook feed -> google -->
+  <div id="cw1" class="cut">
+    <div id="h1" class="feed"><div class="fhead"><span>Feed</span><span>♡ ✈</span></div><div id="flist1" style="position:absolute;left:0;right:0;top:300px"></div>
+      <div class="strip" style="left:170px;top:1230px;font-size:66px;background:#FFC400;z-index:3;transform:rotate(-2deg)">📱 rolando o feed…</div></div>
+    <div id="h2" class="gpage"><div class="abs" style="left:0;right:0;top:220px;text-align:center;font-size:44px;font-weight:700;color:#5f6368">Pesquisa Google</div>
+      <div class="gbar"><span>🔍</span><span id="hq"></span></div>
+      <div id="hsug" class="abs" style="left:60px;right:60px;top:480px;font-size:42px;color:#4d5156;line-height:2.1;font-weight:500"></div>
+      <div class="strip" style="left:70px;top:1230px;font-size:60px;background:#FFC400;transform:rotate(-2deg)">🔍 …ou buscando solução?</div></div>
+  </div>
+  <!-- CUT 2: feed + sponsored -->
+  <div id="cw2" class="cut"><div class="feed"><div class="fhead"><span>Feed</span><span>♡ ✈</span></div><div id="flist2" style="position:absolute;left:0;right:0;top:300px"></div></div>
+    <div id="ad" class="abs" style="left:70px;right:70px;top:470px;background:#fff;color:#111;border-radius:34px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.8)">
+      <div style="display:flex;align-items:center;gap:20px;padding:24px 30px"><div style="width:80px;height:80px;border-radius:50%;background:#FFC400;display:grid;place-items:center;font-size:40px">🏪</div><div><div style="font-weight:800;font-size:36px">suaempresa</div><div style="font-size:28px;color:#777">Patrocinado</div></div></div>
+      <div style="height:520px;background:linear-gradient(140deg,#FFC400,#FFB000);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#080808"><div style="font-size:120px">✨</div><div style="font-weight:900;font-size:96px;line-height:1">SUA</div><div style="font-weight:900;font-size:120px;line-height:1;letter-spacing:-4px">EMPRESA</div></div>
+      <div style="background:#0095f6;color:#fff;font-weight:800;font-size:40px;padding:26px 30px;display:flex;justify-content:space-between"><span>Saiba mais</span><span>➜</span></div></div>
+    <div id="desc" class="stk" style="left:150px;top:320px;font-size:54px">👀 descobriu sua empresa</div>
+  </div>
+  <!-- CUT 3: party decoration -->
+  <div id="cw3" class="cut"><div class="feed"><div class="fhead"><span>Feed</span><span>♡ ✈</span></div></div>
+    <div id="party" class="abs" style="left:0;right:0;top:300px">
+      <div class="ph"><div class="pav"><div>🎈</div></div>festas_e_decor</div>
+      <div class="pimg" style="height:720px;background:radial-gradient(circle at 50% 40%,#ffe3ef,#f7b6cf 55%,#e98fb3)"><div style="font-size:150px;line-height:1.1">🎈🎈🎈🎈</div><div style="font-size:170px;line-height:1.2">🎂</div><div style="font-size:120px">🎉🎁🎉</div></div>
+      <div class="pact" id="plk">♡ 💬 ✈</div></div>
+    <div id="think" class="abs" style="left:330px;top:880px;background:#fff;color:#111;border-radius:60px;padding:34px 46px;font-size:62px;font-weight:900;box-shadow:0 14px 40px rgba(0,0,0,.5);white-space:nowrap">quero uma assim! 😍</div>
+    <div id="hearts"></div>
+  </div>
+  <!-- CUT 4: google search sofa -->
+  <div id="cw4" class="cut"><div class="gpage"><div class="abs" style="left:0;right:0;top:220px;text-align:center;font-size:44px;font-weight:700;color:#5f6368">Pesquisa Google</div>
+    <div class="gbar"><span>🔍</span><span id="gq"></span></div>
+    <div id="r1" class="res" style="top:520px;border:6px solid transparent"><div class="sp">Patrocinado</div><div class="u">www.suaempresa.com.br</div><div class="t">Limpeza de Estofados em Barretos | Orçamento pelo WhatsApp</div><div class="d">Sofá, colchão e cadeiras. Atendemos hoje. Chama no WhatsApp ➜</div></div>
+    <div id="r2" class="res" style="top:1030px"><div class="gl" style="width:40%"></div><div class="gl" style="width:85%;height:34px;background:#d2d6f7"></div><div class="gl" style="width:95%"></div></div>
+    <div id="r3" class="res" style="top:1200px"><div class="gl" style="width:35%"></div><div class="gl" style="width:75%;height:34px;background:#d2d6f7"></div><div class="gl" style="width:90%"></div></div>
+    <div id="aqui" class="stk" style="left:250px;top:905px;font-size:52px;background:#25d366;color:#fff">✅ SEU ANÚNCIO AQUI</div></div>
+  </div>
+  <!-- CUT 5: comparison -->
+  <div id="cw5" class="cut"><div class="grid" id="g5"></div><div class="glow" style="left:90px;top:400px"></div>
+    <div id="t5" class="strip" style="left:300px;top:320px;font-size:64px;transform:rotate(-2deg)">a diferença</div>
+    <div id="cA" class="card" style="left:80px;right:80px;top:480px;height:330px;padding:40px 46px"><div class="y" style="font-size:54px;font-weight:900">📱 REDES SOCIAIS</div><div id="cA2" style="font-size:78px;font-weight:900;margin-top:24px;line-height:1.05">desperta o<br>interesse</div></div>
+    <div id="cB" class="card" style="left:80px;right:80px;top:860px;height:330px;padding:40px 46px;border-color:#fff"><div style="font-size:54px;font-weight:900">🔍 GOOGLE</div><div id="cB2" style="font-size:78px;font-weight:900;margin-top:24px;line-height:1.05">alcança quem<br><span class="y">já procura</span></div></div>
+  </div>
+  <!-- CUT 5b: merge -->
+  <div id="cw7" class="cut"><div class="grid"></div><div class="glow" style="left:90px;top:300px"></div>
+    <div id="m1" class="abs" style="top:520px;width:300px;height:300px;border-radius:50%;background:linear-gradient(45deg,#feda75,#d62976,#962fbf);display:grid;place-items:center;font-size:150px;box-shadow:0 20px 60px rgba(0,0,0,.6)">📱</div>
+    <div id="m2" class="abs" style="top:520px;width:300px;height:300px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:150px;box-shadow:0 20px 60px rgba(0,0,0,.6)">🔍</div>
+    <div id="mplus" class="abs" style="left:465px;top:595px;width:150px;height:150px;border-radius:50%;background:#FFC400;color:#080808;display:grid;place-items:center;font-size:120px;font-weight:900">+</div>
+    <div id="mres" class="stk" style="left:110px;top:960px;font-size:72px">🤝 SE COMPLEMENTAM</div>
+  </div>
+  <!-- CUT 6: checklist -->
+  <div id="cw6" class="cut"><div class="grid"></div><div class="glow" style="left:200px;top:500px"></div>
+    <div class="strip" style="left:90px;top:320px;font-size:64px;transform:rotate(-2deg)">pra escolher, considere:</div>
+    <div id="k0" class="ck" style="top:500px"><div class="box" id="x0"></div>📦 o que você vende</div>
+    <div id="k1" class="ck" style="top:680px"><div class="box" id="x1"></div>🎯 quem quer alcançar</div>
+    <div id="k2" class="ck" style="top:860px"><div class="box" id="x2"></div>💰 seu orçamento</div>
+    <div id="k3" class="ck" style="top:1040px"><div class="box" id="x3"></div>🏁 objetivo da campanha</div>
+  </div>
+
+  <div id="cap"></div>
+  <div id="flash"></div>
+</div>
+<script>
+const TL = __TL__;
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const win=(t,a,b,fi=.2,fo=.15)=>(t<a||t>b)?0:Math.min(cl((t-a)/fi),cl((b-t)/fo));
+const $=id=>document.getElementById(id);
+window.TOTAL=TL.total;
+// segment boundaries on cut timeline
+let segs=[],acc=0;for(const [a,b] of TL.segs){segs.push([acc,acc+b-a]);acc+=b-a;}
+// feed posts
+const posts=[["🍕","linear-gradient(140deg,#ff9a3c,#ff4e50)","PIZZA<br>DE SEXTA","pizzaria_da_vila"],["🏋️","linear-gradient(140deg,#43cea2,#185a9d)","TREINO<br>DE HOJE","academia.fit"],["👗","linear-gradient(140deg,#f7797d,#c471ed)","NOVA<br>COLEÇÃO","loja.moda"],["🐶","linear-gradient(140deg,#f6d365,#fda085)","BANHO<br>E TOSA","petshop.amigo"],["☕","linear-gradient(140deg,#8e6e53,#3e2723)","CAFÉ DA<br>MANHÃ","cafe.central"],["🚗","linear-gradient(140deg,#4b6cb7,#182848)","REVISÃO<br>COMPLETA","auto.center"]];
+const ph=(p,i)=>`<div class="post"><div class="ph"><div class="pav"><div>${p[0]}</div></div>${p[3]}</div><div class="pimg" style="background:${p[1]}"><div style="font-size:200px">${p[0]}</div><div style="font-size:96px;line-height:1">${p[2]}</div></div><div class="pact">♡ 💬 ✈</div></div>`;
+$("flist1").innerHTML=posts.map(ph).join("");
+$("flist2").innerHTML=[...posts.slice(3),...posts.slice(0,3)].map(ph).join("");
+// hearts
+let hh="";for(let i=0;i<9;i++)hh+=`<div class="heart" id="ht${i}">${i%3?"❤️":"😍"}</div>`;$("hearts").innerHTML=hh;
+function fmt(s){return s.replace(/(Instagram|Facebook|Google|redes sociais|pesquisa|interesse|já está procurando|complementar|vende|alcançar|orçamento|objetivo|seu negócio|salva esse vídeo|Barretos|anúncio|AGORA)/gi,"<y>$1</y>");}
+function show(id,o,tf){const e=$(id);e.style.display=o>0?(e.dataset.d||"block"):"none";if(o>0){e.style.opacity=Math.min(1,o*1.2);if(tf!==undefined)e.style.transform=tf;}}
+function popT(t,a,rot=0){const s=back((t-a)/.35);return `scale(${s}) rotate(${rot}deg)`;}
+const typed=(s,t,a,cps)=>s.slice(0,Math.max(0,Math.min(s.length,Math.floor((t-a)*cps))));
+window.render=async function(t,frameSrc){
+  const bg=$("bg"); if(frameSrc){bg.src=frameSrc; await bg.decode();}
+  let si=segs.findIndex(s=>t>=s[0]&&t<s[1]); if(si<0)si=segs.length-1;
+  let sc=[1,1.12][si%2], sx=0, sy=0;
+  for(const p of [4.73,20.54,31.56,41.5,57.04]){if(t>=p&&t<p+.5)sc+=.10*(1-eo((t-p)/.5));}
+  if(t>=33.04&&t<34.76){sc+=.2*(1-eo((t-33.04)/.9));const k=Math.max(0,1-(t-33.04)/.5);sx=Math.sin(t*90)*22*k;sy=Math.cos(t*77)*18*k;}
+  bg.style.transform=`translate(${sx}px,${sy}px) scale(${sc})`;
+  let fl=0;for(const p of [4.73,20.54,57.04]){if(t>=p&&t<p+.18)fl=Math.max(fl,.7*(1-(t-p)/.18));}
+  $("flash").style.opacity=fl;
+  const cw=(id,a,b)=>{const o=(t>=a&&t<b)?1:0;$(id).style.display=o?"block":"none";return o;};
+  // CUT1
+  if(cw("cw1",0,4.73)){
+    $("flist1").style.transform=`translateY(${-t*900}px)`;
+    const k=eo((t-2.2)/.3); $("h1").style.transform=`translateX(${-k*1080}px)`; $("h2").style.transform=`translateX(${(1-k)*1080}px)`;
+    $("hq").textContent=typed("preciso de uma solução…",t,2.55,16)+((Math.floor(t*3)%2)?"|":"");
+    const sug=["🔍 limpeza de sofá perto de mim","🔍 conserto de carro hoje","🔍 decoração de festa infantil","🔍 chaveiro 24 horas"];
+    $("hsug").innerHTML=sug.filter((s,i)=>t>=3.4+i*.18).join("<br>");
+  }
+  // CUT2
+  if(cw("cw2",11.91,16.67)){
+    $("flist2").style.transform=`translateY(${-Math.min(t-11.91,2.58)*700}px)`;
+    const a=14.3; const ad=$("ad"); ad.style.display=t>=a?"block":"none"; ad.style.transform=`translateY(${(1-eo((t-a)/.4))*1300}px) rotate(${(1-eo((t-a)/.5))*-5}deg)`;
+    const d=$("desc"); d.style.display=t>=15.09?"block":"none"; d.style.transform=popT(t,15.09,-3);
+  }
+  // CUT3
+  if(cw("cw3",16.67,20.54)){
+    $("party").style.transform=`translateY(${(1-eo((t-16.67)/.4))*900}px)`;
+    const th=$("think"); th.style.display=t>=19.86?"block":"none"; th.style.transform=popT(t,19.86,-4); th.style.transformOrigin="0 100%";
+    $("plk").textContent=t>=19.9?"❤️ 💬 ✈":"♡ 💬 ✈";
+    for(let i=0;i<9;i++){const a=19.95+i*.06,e=$("ht"+i),u=(t-a)/1.2;e.style.display=(u>0&&u<1)?"block":"none";if(u>0){e.style.left=(120+i*95)+"px";e.style.top=(1150-u*700-(i%3)*40)+"px";e.style.opacity=1-u;e.style.transform=`scale(${.6+u}) rotate(${Math.sin(i+u*6)*15}deg)`;}}
+  }
+  // CUT4
+  if(cw("cw4",26.64,31.56)){
+    $("gq").textContent=typed("limpeza de sofá em barretos",t,27.64,19)+((Math.floor(t*3)%2)?"|":"");
+    [["r1",29.1],["r2",29.25],["r3",29.4]].forEach(([id,a])=>{const e=$(id);e.style.display=t>=a?"block":"none";e.style.opacity=eo((t-a)/.25);e.style.transform=`translateY(${(1-eo((t-a)/.3))*60}px)`;});
+    $("r1").style.borderColor=t>=29.85?"#FFC400":"transparent"; $("r1").style.boxShadow=t>=29.85?"0 0 0 10px rgba(255,196,0,.25)":"none";
+    const q=$("aqui"); q.style.display=t>=29.85?"block":"none"; q.style.transform=popT(t,29.85,-3);
+  }
+  // CUT5
+  if(cw("cw5",34.76,41.5)){
+    $("g5").style.transform=`translateY(${((t*30)%60)}px)`;
+    $("t5").style.transform=`rotate(-2deg) scale(${back((t-34.76)/.3)})`;
+    show("cA",t>=34.8?1:0,`translateX(${(1-eo((t-34.8)/.35))*-1100}px)`); $("cA2").style.opacity=t>=36.5?eo((t-36.5)/.3):0;
+    show("cB",t>=38.38?1:0,`translateX(${(1-eo((t-38.38)/.35))*1100}px)`); $("cB2").style.opacity=t>=39.68?eo((t-39.68)/.3):0;
+  }
+  if(cw("cw7",45.65,48.6)){
+    const k=eo((t-45.75)/.9); $("m1").style.left=(-320+(400)*k)+"px"; $("m2").style.left=(1100-(400)*k)+"px";
+    show("mplus",t>=46.6?1:0,popT(t,46.6)); show("mres",t>=46.79?1:0,popT(t,46.79,-3));
+  }
+  // CUT6
+  if(cw("cw6",48.6,57.04)){
+    [[49.78,51.02],[51.75,52.51],[53.59,54.2],[55.15,56.23]].forEach(([a,c],i)=>{const e=$("k"+i);e.style.display=t>=a?"flex":"none";e.style.transform=`translateX(${(1-eo((t-a)/.3))*-1100}px)`;const x=$("x"+i);const on=t>=c;x.style.background=on?"#FFC400":"transparent";x.textContent=on?"✓":"";x.style.transform=`scale(${on?back((t-c)/.25):1})`;});
+  }
+  // floating
+  show("neq",win(t,5.03,7.85),popT(t,5.03,-3));
+  show("inv",win(t,7.91,9.99),popT(t,7.91,3));
+  show("bIG",win(t,10.1,11.91),popT(t,10.1,-4));
+  show("bFB",win(t,11.07,11.91),popT(t,11.07,4));
+  show("pesq",win(t,21.11,25.4),popT(t,21.11,-3));
+  show("agora",win(t,25.55,26.64),popT(t,25.55,4));
+  show("imp",win(t,33.04,34.76,.05,.15),`rotate(-4deg) scale(${1+1.2*(1-eo((t-33.04)/.22))})`);
+  show("quem",win(t,43.3,45.65),popT(t,43.3,-2));
+  show("seu",win(t,58.62,59.83),popT(t,58.62,-3));
+  show("antes",win(t,59.83,61.3),popT(t,59.83,2));
+  show("obj",win(t,61.33,63.55),popT(t,61.33,-3));
+  const sv=win(t,63.6,69.12);show("save",sv,`translateY(${-(1-eo((t-63.6)/.35))*220}px)`);
+  if(sv>0){const k=eo((t-64.11)/.25);$("bmf").setAttribute("opacity",t>=64.11?1:0);$("bmf").setAttribute("transform",`translate(45 55) scale(${t>=64.11?back((t-64.11)/.3):0}) translate(-45 -55)`);}
+  show("cons",win(t,64.89,69.12),`rotate(-2deg) ${popT(t,64.89)}`);
+  // caption
+  const c=TL.caps.find(c=>t>=c[0]&&t<c[1]);
+  const hide=(t<4.73)||(t>=26.64&&t<31.56)||(t>=48.6&&t<57.04)||(t>=45.65&&t<48.6);
+  $("cap").innerHTML=(c&&!hide)?`<span class="p">${fmt(c[2])}</span>`:"";
+};
+</script></body></html>
