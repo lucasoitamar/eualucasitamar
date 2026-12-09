@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Resultados 6 Meses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080808; --bg2:#171717; --y:#FFC400; --gold:#D4A72C; --amber:#FFB000; --w:#FFFFFF; --g:#C7C7C7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#333;font-family:"Montserrat",sans-serif;color:var(--w)}
+  /* 540x675 css = 1080x1350 px a 2x. Texto só entre y 68 e 607 (135/1215 px) */
+  .slide{position:relative;width:540px;height:675px;overflow:hidden;background:var(--bg);margin:0 0 20px}
+  .grid{position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:30px 30px}
+  .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,0,.18),transparent 65%);pointer-events:none}
+  .safe{position:absolute;left:40px;right:40px;top:72px;bottom:72px;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:2.5px}
+  .brand{color:var(--gold)}
+  .count{color:var(--g)}
+  .tag{display:inline-block;border:1.5px solid var(--y);color:var(--y);font-weight:800;font-size:12px;letter-spacing:3px;padding:6px 12px;border-radius:4px}
+  h1{font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-.5px}
+  h2{font-weight:800;text-transform:uppercase;font-size:30px;line-height:1.08;letter-spacing:-.3px}
+  .y{color:var(--y)} .gold{color:var(--gold)} .muted{color:var(--g)}
+  p{font-size:17px;line-height:1.45;color:var(--g);font-weight:500}
+  p b{color:var(--w);font-weight:700}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;color:var(--g);font-weight:600}
+  .swipe{color:var(--y);font-weight:800;letter-spacing:1.5px}
+  .card{background:var(--bg2);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .kpi .n{white-space:nowrap;font-weight:900;font-size:33px;color:var(--y);letter-spacing:-1px;line-height:1}
+  .kpi .l{font-size:13px;color:var(--g);font-weight:600;margin-top:6px;line-height:1.3}
+  .line{height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:14px 0}
+  .row{display:flex;align-items:center;gap:14px}
+  .num{flex:0 0 40px;height:40px;border-radius:50%;background:var(--y);color:#080808;font-weight:900;display:grid;place-items:center;font-size:18px}
+  .bar{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-weight:800;font-size:14px;color:#080808}
+  .btn{display:inline-block;background:var(--y);color:#080808;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:16px;padding:14px 22px;border-radius:8px}
+  .note{font-size:13px;line-height:1.45;color:var(--g);border-left:3px solid var(--gold);padding-left:12px}
+</style>
+</head><body>
+<!-- 1. CAPA -->
+<section class="slide" id="s1">
+  <div class="grid"></div><div class="glow" style="right:-140px;top:120px"></div>
+  <div class="safe">
+    <div class="top"><span class="brand">CÓDIGO 8X</span><span class="count">RESULTADOS REAIS</span></div>
+    <div style="margin-top:40px"><span class="tag">6 MESES • NEGÓCIOS LOCAIS</span></div>
+    <h1 style="font-size:46px;margin-top:20px">5.372 conversas<br>no <span class="y">WhatsApp</span><br>em 6 meses</h1>
+    <p style="margin-top:18px;font-size:18px"><b>R$ 43,8 mil</b> investidos em anúncios para negócios locais. Abrimos o resultado <b class="y">por segmento</b>.</p>
+    <div class="foot"><span>@codigo8x</span><span class="swipe">ARRASTA ➜</span></div>
+  </div>
+</section>
+
+<!-- 2. MÓVEIS -->
+<section class="slide" id="s2">
+  <div class="grid"></div><div class="glow" style="left:-160px;bottom:-60px"></div>
+  <div class="safe">
+    <div class="top"><span class="brand">CÓDIGO 8X</span><span class="count">02/09</span></div>
+    <div style="margin-top:30px"><span class="tag">LOJA DE MÓVEIS</span></div>
+    <h2 style="margin-top:14px"><span class="y">902</span> conversas<br>no WhatsApp</h2>
+    <div class="kpis" style="margin-top:18px">
+      <div class="card kpi"><div class="n">R$ 4,32</div><div class="l">por conversa</div></div>
+      <div class="card kpi"><div class="n">R$ 3,9 mil</div><div class="l">investidos em 6 meses</div></div>
+    </div>
+    <div class="card kpi" style="margin-top:12px"><div class="n">91 mil</div><div class="l">pessoas da região alcançadas</div></div>
+    <p style="margin-top:16px;font-size:14px">Móvel é compra pensada. O orçamento acontece <b>na conversa</b>, não no clique.</p>
+    <div class="foot"><span>@codigo8x</span><span class="swipe">➜</span></div>
+  </div>
+</section>
+
+<!-- 3. DECORAÇÃO -->
+<section class="slide" id="s3">
+  <div class="grid"></div><div class="glow" style="right:-160px;top:-80px"></div>
+  <div class="safe">
+    <div class="top"><span class="brand">CÓDIGO 8X</span><span class="count">03/09</span></div>
+    <div style="margin-top:30px"><span class="tag">LOJA DE DECORAÇÃO</span></div>
+    <h2 style="margin-top:14px">O menor custo:<br><span class="y">R$ 3,94</span> por conversa</h2>
+    <div class="kpis" style="margin-top:18px">
+      <div class="card kpi"><div class="n">594</div><div class="l">conversas no WhatsApp</div></div>
+      <div class="card kpi"><div class="n">R$ 2,3 mil</div><div class="l">investidos em 6 meses</div></div>
+    </div>
+    <p style="margin-top:18px;font-size:15px">Produto bonito + foto bem feita + chamada para o WhatsApp. Quem vê, quer saber <b>o preço e se tem a pronta entrega</b>.</p>
+    <div class="foot"><span>@codigo8x</span><span class="swipe">➜</span></div>
+  </div>
+</section>
+
+<!-- 4. SEGURANÇA -->
+<section class="slide" id="s4">
+  <div class="grid"></div><div class="glow" style="left:60px;top:200px"></div>
+  <div class="safe">
+    <div class="top"><span class="brand">CÓDIGO 8X</span><span class="count">04/09</span></div>
+    <div style="margin-top:30px"><span class="tag">SEGURANÇA ELETRÔNICA</span></div>
+    <h2 style="margin-top:14px"><span class="y">170 mil</span> pessoas<br>alcançadas</h2>
+    <div class="kpis" style="margin-top:18px">
+      <div class="card kpi"><div class="n">546</div><div class="l">conversas no WhatsApp</div></div>
+      <div class="card kpi"><div class="n">4.486</div><div class="l">cliques nos anúncios</div></div>
+    </div>
+    <p style="margin-top:16px;font-size:14px">Aqui a conversa custa mais, porque o serviço é caro e a conta também roda campanha de alcance. <b>Um contrato de câmeras ou alarme paga meses de anúncio.</b></p>
+    <div class="foot"><span>@codigo8x</span><span class="swipe">➜</span></div>
+  </div>
+</section>
+
+<!-- 5. ESTOFADOS -->
+<section class="slide" id="s5">
+  <div class="grid"></div><div class="glow" style="right:-120px;bottom:0"></div>
+  <div class="safe">
+    <div class="top"><span class="brand">CÓDIGO 8X</span><span class="count">05/09</span></div>
+    <div style="margin-top:30px"><span class="tag">LIMPEZA DE ESTOFADOS</span></div>
+    <h2 style="margin-top:14px"><span class="y">405</span> conversas<br>no WhatsApp</h2>
+    <div class="kpis" style="margin-top:18px">
+      <div class="card kpi"><div class="n">69 mil</div><div class="l">pessoas alcançadas</div></div>
+      <div class="card kpi"><div class="n">2.666</div><div class="l">cliques nos anúncios</div></div>
+    </div>
+    <p style="margin-top:18px;font-size:15px">O que mais vende: <b>vídeo de antes e depois</b>. O sofá sujo ficando limpo faz a pessoa olhar pro próprio sofá e chamar.</p>
+    <div class="foot"><span>@codigo8x</span><span class="swipe">➜</span></div>
+  </div>
+</section>
+
+<!-- 6. PASTEL -->
+<section class="slide" id="s6">
+  <div class="grid"></div><div class="glow" style="left:-80px;top:140px"></div>
+  <div class="safe">
+    <div class="top"><span class="brand">CÓDIGO 8X</span><span class="count">06/09</span></div>
+    <div style="margin-top:30px"><span class="tag">DELIVERY DE PASTEL</span></div>
+    <h2 style="margin-top:14px"><span class="y">19.129</span> cliques<br>no cardápio</h2>
+    <div class="kpis" style="margin-top:18px">
+      <div class="card kpi"><div class="n">R$ 0,22</div><div class="l">por clique</div></div>
+      <div class="card kpi"><div class="n">161 mil</div><div class="l">pessoas alcançadas</div></div>
+    </div>
+    <p style="margin-top:16px;font-size:14px">Delivery não precisa de conversa. O anúncio leva <b>direto para o cardápio</b>, e a pessoa pede ali mesmo. Fome não espera resposta no WhatsApp.</p>
+    <div class="foot"><span>@codigo8x</span><span class="swipe">➜</span></div>
+  </div>
+</section>
+
+<!-- 7. COMPARATIVO -->
+<section class="slide" id="s7">
+  <div class="grid"></div><div class="glow" style="right:-100px;top:100px"></div>
+  <div class="safe">
+    <div class="top"><span class="brand">CÓDIGO 8X</span><span class="count">07/09</span></div>
+    <h2 style="margin-top:26px;font-size:26px">Quanto custa uma<br><span class="y">conversa</span> em cada nicho</h2>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:7px">
+      <div><p style="font-size:12px;margin-bottom:2px"><b>Decoração</b></p><div class="bar" style="height:24px;width:30%;background:var(--y)">R$ 3,94</div></div>
+      <div><p style="font-size:12px;margin-bottom:2px"><b>Móveis</b></p><div class="bar" style="height:24px;width:32%;background:var(--y)">R$ 4,32</div></div>
+      <div><p style="font-size:12px;margin-bottom:2px"><b>Estética automotiva (franquia)</b></p><div class="bar" style="height:24px;width:40%;background:var(--y)">R$ 5,86</div></div>
+      <div><p style="font-size:12px;margin-bottom:2px"><b>Loja de tintas</b></p><div class="bar" style="height:24px;width:56%;background:var(--amber)">R$ 9,24</div></div>
+      <div><p style="font-size:12px;margin-bottom:2px"><b>Materiais elétricos</b></p><div class="bar" style="height:24px;width:59%;background:var(--amber)">R$ 9,75</div></div>
+      <div><p style="font-size:12px;margin-bottom:2px"><b>Limpeza de estofados</b></p><div class="bar" style="height:24px;width:73%;background:var(--gold)">R$ 12,26</div></div>
+      <div><p style="font-size:12px;margin-bottom:2px"><b>Segurança eletrônica</b></p><div class="bar" style="height:24px;width:100%;background:#5a5a5a;color:#fff">R$ 16,87</div></div>
+    </div>
+    <p style="margin-top:10px;font-size:10.5px;line-height:1.35">Investimento total da conta ÷ conversas. Meta Ads, 09/06 a 08/12/2026.</p>
+    <div class="foot"><span>@codigo8x</span><span class="swipe">➜</span></div>
+  </div>
+</section>
+
+<!-- 8. LIÇÕES -->
+<section class="slide" id="s8">
+  <div class="grid"></div><div class="glow" style="left:-100px;top:120px"></div>
+  <div class="safe">
+    <div class="top"><span class="brand">CÓDIGO 8X</span><span class="count">08/09</span></div>
+    <h2 style="margin-top:32px">O que 6 meses<br>de dados ensinam</h2>
+    <div class="line"></div>
+    <div class="row" style="margin-top:4px"><div class="num">1</div><p style="font-size:15px"><b>Conversa barata não é tudo.</b> Serviço caro tem conversa cara, e mesmo assim dá lucro.</p></div>
+    <div class="row" style="margin-top:12px"><div class="num">2</div><p style="font-size:15px"><b>Cada nicho tem seu destino.</b> Loja vai pro WhatsApp. Delivery vai pro cardápio.</p></div>
+    <div class="row" style="margin-top:12px"><div class="num">3</div><p style="font-size:15px"><b>A pergunta certa</b> é quanto custa um cliente, não quanto custa um clique.</p></div>
+    <div class="foot"><span>@codigo8x</span><span class="swipe">➜</span></div>
+  </div>
+</section>
+
+<!-- 9. CTA -->
+<section class="slide" id="s9">
+  <div class="grid"></div><div class="glow" style="right:-140px;top:160px"></div>
+  <div class="safe">
+    <div class="top"><span class="brand">CÓDIGO 8X</span><span class="count">09/09</span></div>
+    <h1 style="font-size:38px;margin-top:44px">O anúncio atrai.<br><span class="y">A estrutura<br>converte.</span></h1>
+    <p style="margin-top:20px;font-size:17px">Quer saber quanto custaria uma conversa <b>no seu nicho</b>?</p>
+    <div style="margin-top:22px"><span class="btn">Comenta "QUERO"</span></div>
+    <div class="foot" style="flex-direction:column;align-items:flex-start;gap:4px"><span style="color:var(--gold);font-weight:800;letter-spacing:2px">CÓDIGO 8X</span><span>Anúncios Online e Automações de Marketing</span></div>
+  </div>
+</section>
+</body></html>
