@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Bastidor Farmácia</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Montserrat,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 40%}
+#vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 62%,rgba(0,0,0,.6) 100%)}
+.abs{position:absolute}
+.cut{position:absolute;inset:0;background:#080808;display:none;overflow:hidden}
+.grid{position:absolute;inset:-60px;background-image:linear-gradient(rgba(255,196,0,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,196,0,.07) 2px,transparent 2px);background-size:60px 60px}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,0,.22),transparent 65%)}
+.strip{position:absolute;background:#f4f1ea;color:#111;font-family:"Courier Prime",monospace;font-weight:700;font-size:58px;padding:6px 22px;box-shadow:0 6px 18px rgba(0,0,0,.5);white-space:nowrap}
+.y{color:#FFC400}
+.stk{position:absolute;background:#FFC400;color:#080808;font-weight:900;border-radius:22px;padding:20px 30px;box-shadow:0 14px 40px rgba(0,0,0,.55);text-align:center;line-height:1.05;white-space:nowrap}
+.card{position:absolute;background:#080808;border:5px solid #FFC400;border-radius:34px;color:#fff;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.chip{position:absolute;background:#080808;color:#FFC400;border:4px solid #FFC400;border-radius:20px;font-weight:900;font-size:66px;padding:14px 26px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.cbox{position:absolute;left:90px;right:90px;top:1150px;height:150px;background:#fff;border-radius:75px;display:flex;align-items:center;gap:24px;padding:0 30px;color:#111;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+</style></head><body>
+<div id="stage">
+  <img id="bg"><div id="vig"></div>
+  <!-- hook -->
+  <div id="hook" class="abs" style="left:60px;right:60px;top:300px;background:#fff;color:#111;border-radius:30px;padding:30px 36px;font-weight:900;font-size:58px;line-height:1.1;box-shadow:0 16px 50px rgba(0,0,0,.6)">Abri o gerenciador de uma <span style="background:#FFC400;padding:0 10px;border-radius:10px">farmácia de bairro</span> 👀</div>
+  <div id="pin" class="stk" style="left:300px;top:1260px;font-size:52px;background:#fff">📍 Barretos-SP</div>
+  <!-- custo -->
+  <div id="t1" class="strip" style="left:180px;top:310px;font-size:66px">custo por conversa:</div>
+  <div id="c1" class="chip" style="left:50px;top:1240px;font-size:58px">R$ 2,08</div>
+  <div id="c2" class="chip" style="left:380px;top:1240px;font-size:58px">R$ 3,05</div>
+  <div id="c3" class="chip" style="left:710px;top:1240px;font-size:58px">R$ 3,21</div>
+  <!-- campanhas -->
+  <div id="t2" class="strip" style="left:110px;top:310px;font-size:66px;background:#FFC400">80 campanhas testadas 🧪</div>
+  <div id="t2b" class="stk" style="left:150px;top:1250px;font-size:50px;background:#fff">cada uma ensina alguma coisa</div>
+  <!-- anuncio 31 conversas -->
+  <div id="k31" class="card" style="left:110px;right:110px;top:1040px;padding:34px 20px"><div style="font-size:44px;font-weight:800">um único anúncio:</div><div style="font-size:150px;font-weight:900;color:#FFC400;line-height:1.05;letter-spacing:-4px"><span id="n31">0</span> conversas</div><div style="font-size:56px;font-weight:800">a <span class="y">R$ 3,74</span> cada</div></div>
+  <!-- criativo -->
+  <div id="t3" class="strip" style="left:90px;top:310px;font-size:56px">o criativo que mais vendeu:</div>
+  <div id="ok1" class="stk" style="left:70px;top:1280px;font-size:48px">✅ produto</div>
+  <div id="ok2" class="stk" style="left:385px;top:1280px;font-size:48px">✅ preço</div>
+  <div id="ok3" class="stk" style="left:660px;top:1280px;font-size:48px">✅ prazo</div>
+  <!-- CUT: comparativo -->
+  <div id="cw1" class="cut"><div class="grid"></div><div class="glow" style="left:300px;top:500px"></div>
+    <div class="strip" style="left:70px;top:330px;font-size:50px">mesma farmácia, mesmo público</div>
+    <div class="abs" style="left:90px;top:560px;font-size:50px;font-weight:800">Black Friday <span style="font-size:34px;color:#c7c7c7">(com preço)</span></div>
+    <div id="b1" class="abs" style="left:90px;top:640px;height:150px;background:#FFC400;border-radius:18px;color:#080808;font-weight:900;font-size:80px;display:flex;align-items:center;padding-left:30px;white-space:nowrap">R$ 2,71</div>
+    <div class="abs" style="left:90px;top:870px;font-size:50px;font-weight:800">Outubro Rosa <span style="font-size:34px;color:#c7c7c7">(só o tema)</span></div>
+    <div id="b2" class="abs" style="left:90px;top:950px;height:150px;background:#5a5a5a;border-radius:18px;color:#fff;font-weight:900;font-size:80px;display:flex;align-items:center;padding-left:30px;white-space:nowrap">R$ 5,30</div>
+    <div id="half" class="stk" style="left:150px;top:1200px;font-size:56px">oferta com preço<br>= metade do custo</div></div>
+  <!-- CUT: total -->
+  <div id="cw2" class="cut"><div class="grid"></div><div class="glow" style="left:90px;top:400px"></div>
+    <div class="strip" style="left:300px;top:330px;font-size:64px">em 90 dias</div>
+    <div class="card" style="left:90px;right:90px;top:560px;padding:50px 30px"><div id="n812" style="font-size:230px;font-weight:900;color:#FFC400;line-height:1;letter-spacing:-6px">0</div><div style="font-size:58px;font-weight:800;margin-top:10px">conversas no <span class="y">WhatsApp</span></div><div style="font-size:44px;color:#c7c7c7;font-weight:700;margin-top:10px">média de R$ 3,84 por conversa</div></div></div>
+  <!-- CUT: CTA -->
+  <div id="cw3" class="cut"><div class="grid"></div><div class="glow" style="left:90px;top:500px"></div>
+    <div class="abs" style="left:70px;right:70px;top:360px;text-align:center;font-size:78px;font-weight:900;line-height:1.1">Quanto custaria uma conversa no <span class="y">SEU</span> negócio?</div>
+    <div id="cta" class="stk" style="left:170px;top:800px;font-size:84px">Comenta QUERO 👇</div>
+    <div id="cbox" class="cbox" data-d="flex"><div style="width:90px;height:90px;border-radius:50%;background:#FFC400;flex:0 0 90px;display:grid;place-items:center;font-size:44px">🙋</div><div id="ctext" style="flex:1;min-width:0;font-size:56px;font-weight:800;white-space:nowrap;overflow:hidden">|</div><div style="color:#0095f6;font-weight:800;font-size:40px">Publicar</div></div>
+    <div class="abs" style="left:0;right:0;top:1340px;text-align:center;font-size:40px;font-weight:700;color:#c7c7c7">Código 8x • tráfego pago para negócio local</div></div>
+  <div id="flash"></div>
+</div>
+<script>
+window.TOTAL=29.2;
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const win=(t,a,b,fi=.2,fo=.15)=>(t<a||t>b)?0:Math.min(cl((t-a)/fi),cl((b-t)/fo));
+const $=id=>document.getElementById(id);
+function show(id,o,tf){const e=$(id);e.style.display=o>0?(e.dataset.d||"block"):"none";if(o>0){e.style.opacity=Math.min(1,o*1.2);if(tf!==undefined)e.style.transform=tf;}}
+function popT(t,a,rot=0){const s=back((t-a)/.35);return `scale(${s}) rotate(${rot}deg)`;}
+const SEG=[0,6,8.5,11.5,18];
+window.render=async function(t,frameSrc){
+  const bg=$("bg"); if(frameSrc){bg.src=frameSrc; await bg.decode();}
+  let si=SEG.length-1; for(let i=0;i<SEG.length-1;i++) if(t>=SEG[i]&&t<SEG[i+1]) si=i;
+  const s0=SEG[si], s1=SEG[si+1]||29.2;
+  let sc=si==3?1.0+0.03*((t-s0)/(s1-s0)):1.02+0.08*((t-s0)/(s1-s0)); for(const p of [6,8.5,11.5]){if(t>=p&&t<p+.4)sc+=.08*(1-eo((t-p)/.4));}
+  bg.style.transform=`scale(${sc})`;
+  let fl=0;for(const p of [6,8.5,11.5,18]){if(t>=p&&t<p+.15)fl=Math.max(fl,.6*(1-(t-p)/.15));} $("flash").style.opacity=fl;
+  show("hook",win(t,0.15,3.0),`translateY(${-(1-eo((t-0.15)/.35))*160}px)`);
+  show("pin",win(t,0.9,3.0),popT(t,0.9,-3));
+  show("t1",win(t,3.0,6.0),`rotate(-2deg) ${popT(t,3.0)}`);
+  show("c1",win(t,3.5,6.0),popT(t,3.5,-4)); show("c2",win(t,4.0,6.0),popT(t,4.0,3)); show("c3",win(t,4.5,6.0),popT(t,4.5,-3));
+  show("t2",win(t,6.1,8.5),`rotate(-2deg) ${popT(t,6.1)}`); show("t2b",win(t,6.9,8.5),popT(t,6.9,2));
+  const k=win(t,8.7,11.5); show("k31",k,popT(t,8.7)); if(k>0)$("n31").textContent=Math.round(31*eo((t-8.9)/1.0));
+  show("t3",win(t,11.6,18),`rotate(-2deg) ${popT(t,11.6)}`);
+  show("ok1",win(t,13.0,18),popT(t,13.0,-4)); show("ok2",win(t,13.8,18),popT(t,13.8,3)); show("ok3",win(t,14.6,18),popT(t,14.6,-3));
+  const cw=(id,a,b)=>{const o=(t>=a&&t<b)?1:0;$(id).style.display=o?"block":"none";return o;};
+  if(cw("cw1",18,22.5)){$("b1").style.width=(90+330*eo((t-18.4)/.8))+"px";$("b2").style.width=(90+690*eo((t-19.4)/1.0))+"px";$("b2").style.opacity=t>=19.3?1:.25;show("half",t>=20.8?1:0,popT(t,20.8,-2));}
+  if(cw("cw2",22.5,25.8)){$("n812").textContent=Math.round(812*eo((t-22.7)/1.6));}
+  if(cw("cw3",25.8,29.3)){$("cta").style.transform=popT(t,26.2,-2);$("cta").style.display=t>=26.2?"block":"none";
+    const cb=$("cbox");cb.style.display=t>=26.9?"flex":"none";cb.style.transform=`translateY(${(1-eo((t-26.9)/.35))*300}px)`;
+    const w="QUERO",n=Math.max(0,Math.min(w.length,Math.floor((t-27.4)/.18)+1));$("ctext").textContent=(t<27.4?"":w.slice(0,n))+((Math.floor(t*2)%2)?"|":"");}
+};
+</script></body></html>
