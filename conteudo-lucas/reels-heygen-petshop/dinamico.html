@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels Pet Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Montserrat,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 35%}
+.abs{position:absolute}
+.cut{position:absolute;inset:0;background:#080808;display:none;overflow:hidden}
+.grid{position:absolute;inset:-60px;background-image:linear-gradient(rgba(255,196,0,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,196,0,.07) 2px,transparent 2px);background-size:60px 60px}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,0,.22),transparent 65%)}
+.strip{position:absolute;background:#f4f1ea;color:#111;font-family:"Courier Prime",monospace;font-weight:700;font-size:58px;padding:6px 22px;box-shadow:0 6px 18px rgba(0,0,0,.5);white-space:nowrap}
+.y{color:#FFC400}
+#cap{position:absolute;left:60px;right:60px;top:1300px;text-align:center;font-weight:800;font-size:56px;line-height:1.2;text-shadow:0 4px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
+#cap span.p{background:rgba(8,8,8,.62);padding:6px 18px;border-radius:14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#cap y{color:#FFC400}
+.stk{position:absolute;background:#FFC400;color:#080808;font-weight:900;border-radius:22px;padding:20px 30px;box-shadow:0 14px 40px rgba(0,0,0,.55);text-align:center;line-height:1.05;white-space:nowrap}
+.num{position:absolute;display:flex;align-items:center;gap:22px;background:#080808;border:5px solid #FFC400;border-radius:26px;padding:14px 30px 14px 14px;font-weight:900;font-size:56px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.num b{width:96px;height:96px;border-radius:18px;background:#FFC400;color:#080808;display:grid;place-items:center;font-size:72px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.post{position:absolute;left:90px;width:900px;background:#fff;color:#111;border-radius:34px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.8)}
+.phd{display:flex;align-items:center;gap:20px;padding:22px 28px}
+.pav{width:76px;height:76px;border-radius:50%;background:#FFC400;display:grid;place-items:center;font-size:40px}
+.x{position:absolute;inset:0;display:grid;place-items:center;font-size:360px;color:#ff3b30;font-weight:900;text-shadow:0 10px 30px rgba(0,0,0,.4)}
+/* whatsapp */
+.wa{position:absolute;left:90px;right:90px;top:330px;height:980px;border-radius:40px;overflow:hidden;background:#0b141a;box-shadow:0 30px 90px rgba(0,0,0,.8)}
+.wah{height:150px;background:#1f2c34;display:flex;align-items:center;gap:22px;padding:0 30px;font-size:40px;font-weight:700}
+.bub{position:absolute;max-width:700px;padding:22px 28px;border-radius:24px;font-size:42px;font-weight:600;line-height:1.25}
+.me{right:30px;background:#005c4b;border-top-right-radius:4px}
+.them{left:30px;background:#1f2c34;border-top-left-radius:4px}
+/* google */
+.gpage{position:absolute;inset:0;background:#fff;color:#202124}
+.gbar{position:absolute;left:60px;right:60px;top:330px;height:130px;border-radius:65px;background:#fff;box-shadow:0 4px 22px rgba(0,0,0,.22);display:flex;align-items:center;gap:26px;padding:0 44px;font-size:46px;font-weight:600;white-space:nowrap;overflow:hidden}
+.res{position:absolute;left:60px;right:60px;border-radius:26px;padding:30px 34px;background:#fff}
+.res .sp{font-size:30px;font-weight:800;color:#202124}
+.res .u{font-size:30px;color:#4d5156;margin-top:4px}
+.res .t{font-size:46px;color:#1a0dab;font-weight:600;line-height:1.15;margin-top:8px}
+.res .d{font-size:32px;color:#4d5156;margin-top:10px;line-height:1.3}
+.gl{height:26px;border-radius:13px;background:#e8eaed;margin-top:16px}
+.cbox{position:absolute;left:70px;right:70px;top:1560px;height:130px;border-radius:65px;background:#fff;color:#111;display:flex;align-items:center;gap:24px;padding:0 20px 0 26px;font-size:46px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.cav{width:90px;height:90px;border-radius:50%;background:linear-gradient(45deg,#feda75,#d62976,#4f5bd5);flex:0 0 90px}
+.paw{position:absolute;font-size:90px}
+</style></head><body>
+<div id="stage">
+  <img id="bg">
+  <!-- floating -->
+  <div id="pet" class="stk" style="left:250px;top:330px;font-size:70px">🐶 PET SHOP</div>
+  <div id="pin" class="strip" style="left:300px;top:490px;font-size:52px;background:#fff">📍 Barretos-SP</div>
+  <div id="n1" class="num" data-d="flex" style="left:150px;top:330px"><b>1</b>oferta clara</div>
+  <div id="n2" class="num" data-d="flex" style="left:110px;top:330px"><b>2</b>direto no WhatsApp</div>
+  <div id="n3" class="num" data-d="flex" style="left:160px;top:330px"><b>3</b>aparecer no Google</div>
+  <div id="cta" class="stk" style="left:170px;top:330px;font-size:84px">💬 Comenta <span style="background:#080808;color:#FFC400;padding:0 18px;border-radius:12px">PET</span></div>
+  <div id="cbox" class="cbox" data-d="flex"><div class="cav"></div><div id="ctxt" style="flex:1"></div><div style="color:#0095f6;font-weight:800;font-size:40px">Publicar</div></div>
+  <div id="paws"></div>
+
+  <!-- CUT 1: anuncio com preco vs foto bonita -->
+  <div id="cw1" class="cut"><div class="grid" id="g1"></div><div class="glow" style="left:90px;top:400px"></div>
+    <div id="ad1" class="post" style="top:330px">
+      <div class="phd"><div class="pav">🐾</div><div><div style="font-weight:800;font-size:36px">seupetshop</div><div style="font-size:28px;color:#777">Patrocinado</div></div></div>
+      <div style="height:600px;background:linear-gradient(140deg,#FFC400,#FFB000);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#080808">
+        <div style="font-size:150px;line-height:1.05">🐶🛁</div>
+        <div style="font-weight:900;font-size:92px;line-height:1">BANHO + TOSA</div>
+        <div id="price" style="margin-top:22px;background:#080808;color:#FFC400;font-weight:900;font-size:110px;padding:6px 34px;border-radius:24px;letter-spacing:-2px">R$ 59,90</div>
+      </div>
+      <div style="background:#25d366;color:#fff;font-weight:800;font-size:40px;padding:26px 30px;display:flex;justify-content:space-between"><span>Agendar no WhatsApp</span><span>➜</span></div>
+    </div>
+    <div id="ok1" class="stk" style="left:300px;top:1120px;font-size:58px;background:#25d366;color:#fff">✅ preço na cara</div>
+    <div id="ad2" class="post" style="top:330px">
+      <div class="phd"><div class="pav">🐾</div><div><div style="font-weight:800;font-size:36px">seupetshop</div><div style="font-size:28px;color:#777">Patrocinado</div></div></div>
+      <div style="height:600px;background:linear-gradient(140deg,#c9d6ff,#e2e2e2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#555">
+        <div style="font-size:220px;line-height:1.05">🐕✨</div>
+        <div style="font-weight:700;font-size:60px;font-style:italic">"amor de pet" 💕</div>
+      </div>
+      <div style="background:#eee;color:#888;font-weight:800;font-size:40px;padding:26px 30px">Saiba mais</div>
+      <div id="xx" class="x">✕</div>
+    </div>
+    <div id="no1" class="stk" style="left:230px;top:1120px;font-size:58px;background:#ff3b30;color:#fff">❌ bonita, sem oferta</div>
+  </div>
+
+  <!-- CUT 2: whatsapp -->
+  <div id="cw2" class="cut"><div class="grid" id="g2"></div><div class="glow" style="left:90px;top:300px"></div>
+    <div id="wa" class="wa">
+      <div class="wah"><div class="pav" style="width:90px;height:90px">🐾</div><div><div>Seu Pet Shop</div><div style="font-size:28px;color:#8696a0;font-weight:500">online</div></div></div>
+      <div id="b1" class="bub me" style="top:200px">Oi! Vi o anúncio 🐶<br>Quero marcar banho e tosa</div>
+      <div id="b2" class="bub them" style="top:420px">Oi! Tenho horário amanhã às 9h, pode ser? 😊</div>
+      <div id="b3" class="bub me" style="top:640px">Pode! Fechado ✅</div>
+    </div>
+    <div id="hor" class="stk" style="left:200px;top:1120px;font-size:58px;background:#25d366;color:#fff">📅 horário marcado!</div>
+  </div>
+
+  <!-- CUT 3: google -->
+  <div id="cw3" class="cut"><div class="gpage"><div class="abs" style="left:0;right:0;top:220px;text-align:center;font-size:44px;font-weight:700;color:#5f6368">Pesquisa Google</div>
+    <div class="gbar"><span>🔍</span><span id="gq"></span></div>
+    <div id="r1" class="res" style="top:520px;border:6px solid transparent"><div class="sp">Patrocinado</div><div class="u">www.seupetshop.com.br</div><div class="t">Pet Shop em Barretos | Banho e Tosa com Horário Hoje</div><div class="d">Busca e entrega do pet. Agende pelo WhatsApp ➜</div></div>
+    <div id="r2" class="res" style="top:1000px"><div class="gl" style="width:40%"></div><div class="gl" style="width:85%;height:34px;background:#d2d6f7"></div><div class="gl" style="width:95%"></div></div>
+    <div id="aqui" class="stk" style="left:200px;top:905px;font-size:52px;background:#25d366;color:#fff">✅ SEU PET SHOP AQUI</div></div>
+  </div>
+
+  <div id="cap"></div>
+  <div id="flash"></div>
+</div>
+<script>
+const TL = __TL__;
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const win=(t,a,b,fi=.2,fo=.15)=>(t<a||t>b)?0:Math.min(cl((t-a)/fi),cl((b-t)/fo));
+const $=id=>document.getElementById(id);
+window.TOTAL=TL.total;
+let pp="";for(let i=0;i<10;i++)pp+=`<div class="paw" id="pw${i}">${i%2?"🐾":"🐶"}</div>`;$("paws").innerHTML=pp;
+function fmt(s){return s.replace(/(Pet Shop|Barretos|oferta clara|preço|sem oferta|WhatsApp|rápido|Google|perto de mim|PET|Primeiro|Segundo|Terceiro)/g,"<y>$1</y>");}
+function show(id,o,tf){const e=$(id);e.style.display=o>0?(e.dataset.d||"block"):"none";if(o>0){e.style.opacity=Math.min(1,o*1.2);if(tf!==undefined)e.style.transform=tf;}}
+function popT(t,a,rot=0){const s=back((t-a)/.35);return `scale(${s}) rotate(${rot}deg)`;}
+const typed=(s,t,a,cps)=>s.slice(0,Math.max(0,Math.min(s.length,Math.floor((t-a)*cps))));
+window.render=async function(t,frameSrc){
+  const bg=$("bg"); if(frameSrc){bg.src=frameSrc; await bg.decode();}
+  // zoom rhythm: alternate framing at each sentence
+  const beats=[0,4.0,10.46,15.94,20.54]; let bi=0; beats.forEach((b,i)=>{if(t>=b)bi=i;});
+  let sc=[1.0,1.12,1.0,1.12,1.18][bi];
+  for(const p of [4.0,10.46,15.94,20.54]){if(t>=p&&t<p+.5)sc+=.10*(1-eo((t-p)/.5));}
+  sc+=0.015*Math.sin(t*1.3);
+  bg.style.transform=`scale(${sc})`;
+  let fl=0;for(const p of [6.6,11.4,16.7,20.54]){if(t>=p&&t<p+.18)fl=Math.max(fl,.6*(1-(t-p)/.18));}
+  $("flash").style.opacity=fl;
+  const cw=(id,a,b)=>{const o=(t>=a&&t<b)?1:0;$(id).style.display=o?"block":"none";return o;};
+  // CUT1 6.6-10.42
+  if(cw("cw1",6.6,10.42)){
+    $("g1").style.transform=`translateY(${((t*30)%60)}px)`;
+    const sw=8.38; const k=eo((t-sw)/.35);
+    $("ad1").style.transform=`translateY(${(1-eo((t-6.6)/.4))*1300}px) translateX(${-k*1100}px) rotate(${(1-eo((t-6.6)/.5))*-5}deg)`;
+    $("price").style.transform=`scale(${t>=7.52?back((t-7.52)/.35):0})`;
+    show("ok1",t>=7.64&&t<sw?1:0,popT(t,7.64,-3));
+    show("ad2",t>=sw?1:0,`translateX(${(1-k)*1100}px)`);
+    $("xx").style.display=t>=9.56?"grid":"none"; $("xx").style.transform=`scale(${back((t-9.56)/.3)})`;
+    show("no1",t>=9.56?1:0,popT(t,9.56,3));
+  }
+  // CUT2 11.4-15.74
+  if(cw("cw2",11.4,15.74)){
+    $("g2").style.transform=`translateY(${((t*30)%60)}px)`;
+    $("wa").style.transform=`translateY(${(1-eo((t-11.4)/.4))*1400}px)`;
+    [["b1",12.54],["b2",13.6],["b3",14.6]].forEach(([id,a])=>{const e=$(id);e.style.display=t>=a?"block":"none";e.style.opacity=eo((t-a)/.2);e.style.transform=`translateY(${(1-eo((t-a)/.25))*40}px) scale(${.9+.1*eo((t-a)/.25)})`;});
+    show("hor",t>=14.92?1:0,popT(t,14.92,-3));
+  }
+  // CUT3 16.7-20.54
+  if(cw("cw3",16.7,20.54)){
+    $("gq").textContent=typed("pet shop perto de mim",t,16.95,13)+((Math.floor(t*3)%2)?"|":"");
+    [["r1",18.9],["r2",19.05]].forEach(([id,a])=>{const e=$(id);e.style.display=t>=a?"block":"none";e.style.opacity=eo((t-a)/.25);e.style.transform=`translateY(${(1-eo((t-a)/.3))*60}px)`;});
+    const hi=t>=19.5; $("r1").style.borderColor=hi?"#FFC400":"transparent"; $("r1").style.boxShadow=hi?"0 0 0 10px rgba(255,196,0,.25)":"none";
+    show("aqui",hi?1:0,popT(t,19.5,-3));
+  }
+  // floating
+  show("pet",win(t,0.88,3.9),popT(t,0.88,-3));
+  show("pin",win(t,1.64,3.9),`rotate(2deg) ${popT(t,1.64)}`);
+  show("n1",win(t,4.0,6.6),`translateX(${(1-eo((t-4.0)/.35))*-1100}px)`);
+  show("n2",win(t,10.46,11.4,.2,.05),`translateX(${(1-eo((t-10.46)/.35))*-1100}px)`);
+  show("n3",win(t,15.94,16.7,.2,.05),`translateX(${(1-eo((t-15.94)/.35))*-1100}px)`);
+  show("cta",t>=20.54?1:0,popT(t,20.54,-3));
+  show("cbox",t>=21.0?1:0,`translateY(${(1-eo((t-21.0)/.35))*300}px)`);
+  $("ctxt").innerHTML=t<21.0?"":(t<21.5?'<span style="color:#999">Adicione um comentário…</span>':typed("PET 🐶",t,21.5,6)+((Math.floor(t*3)%2)?"|":""));
+  for(let i=0;i<10;i++){const a=22.4+i*.07,e=$("pw"+i),u=(t-a)/1.3;e.style.display=(u>0&&u<1)?"block":"none";if(u>0){e.style.left=(80+i*92)+"px";e.style.top=(1500-u*800-(i%3)*50)+"px";e.style.opacity=1-u;e.style.transform=`scale(${.6+u}) rotate(${Math.sin(i+u*6)*20}deg)`;}}
+  // caption
+  const c=TL.caps.find(c=>t>=c[0]&&t<c[1]);
+  const hide=(t>=16.7&&t<20.54)||t>=21.0;
+  $("cap").style.top=(t>=6.6&&t<15.74)?"1440px":"1300px";
+  $("cap").innerHTML=(c&&!hide)?`<span class="p">${fmt(c[2])}</span>`:"";
+};
+</script></body></html>
