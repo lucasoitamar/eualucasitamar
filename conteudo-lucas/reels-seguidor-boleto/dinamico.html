@@ -81,11 +81,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
   <!-- CUT CASO TÁ NO JEITO -->
   <div id="cf" class="cut"><div class="grid" id="g2"></div>
     <div class="stamp2" style="top:140px;font-size:46px;letter-spacing:5px;color:#C7C7C7">🔧 TÁ NO JEITO · BARRETOS</div>
-    <div class="stamp2" style="top:205px;font-size:32px;letter-spacing:2px;color:#888">calhas · elétrica · desentupimento · encanamento</div>
-    <div class="row" data-d="flex" id="f1" style="top:300px"><div class="big" style="font-size:170px;color:#fff">350</div><div class="sb">seguidores<br><span style="color:#aaa">no começo</span></div></div>
-    <div class="row" data-d="flex" id="f2" style="top:540px"><div class="big" id="cnt" style="font-size:170px">0</div><div class="sb">pedidos de<br>orçamento no <span style="color:#25d366">WhatsApp</span></div></div>
-    <div class="row" data-d="flex" id="f3" style="top:780px"><div class="big" id="cnt2" style="font-size:170px;color:#fff">350</div><div class="sb">seguidores<br><span style="color:#FFC400">hoje</span></div></div>
-    <div id="f4" class="stk" style="left:90px;top:1060px;font-size:56px">💬 o que pagou as contas: <u>as conversas</u></div>
+    <div class="stamp2" style="top:205px;font-size:28px;letter-spacing:1px;color:#888">calhas · elétrica · desentupimento · encanamento</div>
+    <div id="f1" style="position:absolute;left:40px;top:290px;width:1000px;height:438px;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.6);border:3px solid #2a2a2a">
+      <div style="position:absolute;left:0;top:0;width:1242px;height:543px;transform:scale(0.8052);transform-origin:0 0">
+        <img src="file:///home/user/eualucasitamar/conteudo-lucas/reels-seguidor-boleto/perfil-tanojeito.jpg" style="position:absolute;left:0;top:0;width:1242px;height:543px">
+        <div style="position:absolute;left:598px;top:158px;width:190px;height:48px;background:rgb(12,15,20)"></div>
+        <div id="cnt2" style="transform-origin:0 50%;position:absolute;left:606px;top:157px;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:40px;line-height:48px;color:#f2f2f2;letter-spacing:-.3px">350</div>
+      </div></div>
+    <div class="row" data-d="flex" id="f2" style="top:800px"><div class="big" id="cnt" style="font-size:170px">0</div><div class="sb">pedidos de<br>orçamento no <span style="color:#25d366">WhatsApp</span></div></div>
+    <div id="f4" class="stk" style="left:90px;top:1080px;font-size:54px">💬 o que pagou: <u>as conversas</u></div>
   </div>
   <div id="pip"><img id="pimg"></div>
 
@@ -100,7 +104,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
   <div id="ok2" class="stk" style="left:470px;top:440px;font-size:62px">✅ comprando</div>
   <div id="x1" class="stk wh" style="left:110px;top:260px;font-size:58px">❌ sorteio por seguidor</div>
   <div id="x2" class="stk wh" style="left:110px;top:400px;font-size:58px">❌ olhar só curtida</div>
-  <div id="x3" class="stk" style="left:110px;top:540px;font-size:60px">✅ quanto custa cada cliente</div>
+  <div id="x3" class="stk" style="left:110px;top:540px;font-size:52px">✅ quanto custa cada cliente</div>
   <div id="b1" class="btn" style="left:60px;background:#25d366;color:#fff">👍 CONCORDO</div>
   <div id="b2" class="btn" style="left:580px;background:#E53935;color:#fff">👎 DISCORDO</div>
   <div id="cmt" class="stk" style="left:200px;top:520px;font-size:64px">👇 comenta aqui embaixo</div>
@@ -171,8 +175,8 @@ window.render=async function(t,frameSrc){
   // farmacia
   const cf=$("cf"); cf.style.display=mode==="f"?"block":"none";
   if(mode==="f"){cf.style.transform=`translateY(${(1-eo((tr-26)/.35))*1920}px)`; $("g2").style.transform=`translateY(${((tr*30)%60)}px)`;
-    show("f1",tr>=F1?1:0,slideL(tr,F1)); $("cnt").textContent=fmtN(545*eo((tr-F2-0.1)/1.0)); $("cnt2").textContent=fmtN(350+967*eo((tr-F3-0.1)/1.0));
-    show("f2",tr>=F2?1:0,slideL(tr,F2)); show("f3",tr>=F3?1:0,slideL(tr,F3)); show("f4",tr>=F4?1:0,popT(tr,F4,-2));}
+    show("f1",tr>=26.5?1:0,`scale(${.9+.1*eo((tr-26.5)/.35)})`); $("cnt2").style.transform=`scale(${1+.25*win(tr,F1,F1+.6,.15,.4)+.25*win(tr,F3+1,F3+1.6,.15,.4)})`; $("cnt2").style.color=tr>=F3+.1?"#FFC400":"#f2f2f2"; $("cnt").textContent=fmtN(545*eo((tr-F2-0.1)/1.0)); $("cnt2").textContent=fmtN(350+967*eo((tr-F3-0.1)/1.0));
+    show("f2",tr>=F2?1:0,slideL(tr,F2)); show("f4",tr>=F4?1:0,popT(tr,F4,-2));}
   $("pip").style.display=full?"block":"none";
   if(full) pim.style.transform=`translate(${150-0.62*580}px,${150-0.62*600}px) scale(0.62)`;
   // stickers
@@ -195,8 +199,8 @@ window.render=async function(t,frameSrc){
   $("ctxt").innerHTML=t<52.1?"":(t<56.7?(t<52.6?'<span style="color:#999">Adicione um comentário…</span>':typed("Concordo demais 👏",t,52.6,8)):typed("8X 🚀",t,56.7,4)+((Math.floor(t*3)%2)?"|":""));
   // caption
   const c=TL.caps.find(c=>tr>=c[0]&&tr<c[1]);
-  const hide=t<2.05||full||t>=56.36;
-  $("cap").style.top=(mode==="a"||mode==="b")?"1660px":"1350px";
+  const hide=t<2.05||mode==="v"||t>=56.36;
+  $("cap").style.top=(mode==="a"||mode==="b")?"1660px":(mode==="f"?"1300px":"1350px");
   $("cap").innerHTML=(c&&!hide)?`<span class="p">${fmt(c[2])}</span>`:"";
 };
 </script></body></html>

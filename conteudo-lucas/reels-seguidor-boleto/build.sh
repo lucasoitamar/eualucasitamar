@@ -18,7 +18,7 @@ def find(cond,after):
         if a>=after and cond(t.strip().lower()): return round(a,2)
 F1=find(lambda t:'trezentos' in t or t=='350',25.9)
 F2=find(lambda t:'quinhentos' in t or t=='545',F1+0.5)
-F3=find(lambda t:t.startswith('mil') or t.startswith('1.317') or t=='1317',F2+0.5)
+F3=find(lambda t:t in ('1','mil') or t.startswith('1.317') or t=='1317',F2+0.5)
 F4=find(lambda t:'pagou' in t,F3+0.5)
 json.dump({"D":D,"F1":F1,"F2":F2,"F3":F3,"F4":F4},open('params.json','w'))
 print("params",D,F1,F2,F3,F4)

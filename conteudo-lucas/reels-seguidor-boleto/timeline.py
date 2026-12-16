@@ -1,11 +1,11 @@
 import json
-END=58.0
+END=round(58.0+10.95,2)
 W=[w for s in json.load(open('transcript.json')) for w in s['words']]
 words=[]
 for a,b,t in W:
     t=t.strip()
-    if t in ("$",",84","3"): continue
-    t={"R":"R$ 3,84"}.get(t,t)
+    if t in (".317",): continue
+    t={"Há":"A Tá","jeito":"Jeito,","barretos":"Barretos,","calhas":"calhas,","1":"1.317"}.get(t,t)
     words.append([round(a,2),round(b,2),t])
 caps=[];cur=[]
 for w in words:
