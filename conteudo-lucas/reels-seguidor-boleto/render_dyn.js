@@ -1,7 +1,9 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const S = process.env.S, mode = process.argv[2];
-const html = fs.readFileSync('dinamico.html','utf8').replace('__TL__', fs.readFileSync('timeline.json','utf8'));
+const PR = JSON.parse(fs.readFileSync('params.json','utf8'));
+let html = fs.readFileSync('dinamico.html','utf8').replace('__TL__', fs.readFileSync('timeline.json','utf8'));
+for (const k of Object.keys(PR)) html = html.replace('__'+k+'__', PR[k]);
 fs.writeFileSync(S+'/dyn.html', html);
 (async () => {
   const b = await chromium.launch();

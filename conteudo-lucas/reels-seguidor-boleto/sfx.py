@@ -1,6 +1,6 @@
 import numpy as np, wave, sys
 src=open("../reels-heygen-petshop/sfx.py").read().split("W=whoosh(0.5)")[0].replace("TOTAL=23.9","TOTAL=58.2+float(sys.argv[2])")
-D,F1,F2,F3=map(float,sys.argv[2:6])
+D,F1,F2,F3,F4=map(float,sys.argv[2:7])
 sh=lambda x:x+D if x>=37 else x
 _add=None
 exec(src)
@@ -21,7 +21,7 @@ add(pop(600),15.4); add(hit(),16.3,0.35); add(pop(1200),17.5)
 for at in [23.3,41.8,44.7]: add(W,at-0.1,0.5)
 for k in range(20): _a(click(),F1+0.1+k*0.05,0.6)
 for at in [F2,F3]: _a(W,at-0.1,0.6); _a(pop(1200),at+0.15)
-_a(chime(),F2+0.2,0.5)
+_a(chime(),F2+0.2,0.5); _a(coin(),F4,0.6)
 for k in range(5): add(click(),56.7+k/4)
 add(coin(),56.36,0.7); add(chime(),57.4,0.6)
 out=np.clip(out,-1,1)

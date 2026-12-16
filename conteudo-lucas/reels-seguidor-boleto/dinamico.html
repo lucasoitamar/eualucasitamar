@@ -78,12 +78,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
     <div id="vs">VS</div>
   </div>
 
-  <!-- CUT FARMACIA -->
+  <!-- CUT CASO TÁ NO JEITO -->
   <div id="cf" class="cut"><div class="grid" id="g2"></div>
-    <div class="stamp2" style="top:150px;font-size:44px;letter-spacing:5px;color:#C7C7C7">🎉 DECORAÇÃO DE FESTAS</div>
-    <div class="row" data-d="flex" id="f1" style="top:290px"><div class="big" id="cnt" style="font-size:180px">0</div><div class="sb">conversas no<br><span style="color:#25d366">WhatsApp</span></div></div>
-    <div class="row" data-d="flex" id="f2" style="top:580px"><div class="big" style="font-size:170px">R$3,23</div><div class="sb">por<br>conversa</div></div>
-    <div class="row" data-d="flex" id="f3" style="top:870px"><div class="big" style="font-size:150px">~R$300</div><div class="sb">por mês de<br>anúncio</div></div>
+    <div class="stamp2" style="top:140px;font-size:46px;letter-spacing:5px;color:#C7C7C7">🔧 TÁ NO JEITO · BARRETOS</div>
+    <div class="stamp2" style="top:205px;font-size:32px;letter-spacing:2px;color:#888">calhas · elétrica · desentupimento · encanamento</div>
+    <div class="row" data-d="flex" id="f1" style="top:300px"><div class="big" style="font-size:170px;color:#fff">350</div><div class="sb">seguidores<br><span style="color:#aaa">no começo</span></div></div>
+    <div class="row" data-d="flex" id="f2" style="top:540px"><div class="big" id="cnt" style="font-size:170px">0</div><div class="sb">pedidos de<br>orçamento no <span style="color:#25d366">WhatsApp</span></div></div>
+    <div class="row" data-d="flex" id="f3" style="top:780px"><div class="big" id="cnt2" style="font-size:170px;color:#fff">350</div><div class="sb">seguidores<br><span style="color:#FFC400">hoje</span></div></div>
+    <div id="f4" class="stk" style="left:90px;top:1060px;font-size:56px">💬 o que pagou as contas: <u>as conversas</u></div>
   </div>
   <div id="pip"><img id="pimg"></div>
 
@@ -110,7 +112,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 </div>
 <script>
 const TL = __TL__;
-const D=__D__, NE=37.0+D, F1=__F1__, F2=__F2__, F3=__F3__;
+const D=__D__, NE=37.0+D, F1=__F1__, F2=__F2__, F3=__F3__, F4=__F4__;
 const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3);
 const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
 const win=(t,a,b,fi=.2,fo=.15)=>(t<a||t>b)?0:Math.min(cl((t-a)/fi),cl((b-t)/fo));
@@ -169,8 +171,8 @@ window.render=async function(t,frameSrc){
   // farmacia
   const cf=$("cf"); cf.style.display=mode==="f"?"block":"none";
   if(mode==="f"){cf.style.transform=`translateY(${(1-eo((tr-26)/.35))*1920}px)`; $("g2").style.transform=`translateY(${((tr*30)%60)}px)`;
-    show("f1",tr>=F1?1:0,slideL(tr,F1)); $("cnt").textContent=fmtN(1062*eo((tr-F1-0.1)/1.0));
-    show("f2",tr>=F2?1:0,slideL(tr,F2)); show("f3",tr>=F3?1:0,slideL(tr,F3));}
+    show("f1",tr>=F1?1:0,slideL(tr,F1)); $("cnt").textContent=fmtN(545*eo((tr-F2-0.1)/1.0)); $("cnt2").textContent=fmtN(350+967*eo((tr-F3-0.1)/1.0));
+    show("f2",tr>=F2?1:0,slideL(tr,F2)); show("f3",tr>=F3?1:0,slideL(tr,F3)); show("f4",tr>=F4?1:0,popT(tr,F4,-2));}
   $("pip").style.display=full?"block":"none";
   if(full) pim.style.transform=`translate(${150-0.62*580}px,${150-0.62*600}px) scale(0.62)`;
   // stickers
