@@ -1,6 +1,11 @@
 import numpy as np, wave, sys
-src=open("../reels-heygen-petshop/sfx.py").read().split("W=whoosh(0.5)")[0].replace("TOTAL=23.9","TOTAL=58.2")
+src=open("../reels-heygen-petshop/sfx.py").read().split("W=whoosh(0.5)")[0].replace("TOTAL=23.9","TOTAL=58.2+float(sys.argv[2])")
+D,F1,F2,F3=map(float,sys.argv[2:6])
+sh=lambda x:x+D if x>=37 else x
+_add=None
 exec(src)
+_a=add
+def add(sig,at,g=1.0): _a(sig,sh(at),g)
 W=whoosh(0.5)
 # gancho: boleto cai, contador, carimbo
 add(W,0.15,0.9); add(hit(),0.0,0.35)
@@ -14,9 +19,9 @@ for at in [10.16,10.98,11.9]: add(ding(1568,0.4),at,0.6)
 for at in [2.52,13.4,19.9,20.3,21.6,38.6,39.75,46.9,50.2,51.05,52.1]: add(pop(),at)
 add(pop(600),15.4); add(hit(),16.3,0.35); add(pop(1200),17.5)
 for at in [23.3,41.8,44.7]: add(W,at-0.1,0.5)
-for k in range(20): add(click(),29.4+k*0.05,0.6)
-for at in [31.6,33.3]: add(W,at-0.1,0.6); add(pop(1200),at+0.15)
-add(chime(),33.5,0.5)
+for k in range(20): _a(click(),F1+0.1+k*0.05,0.6)
+for at in [F2,F3]: _a(W,at-0.1,0.6); _a(pop(1200),at+0.15)
+_a(chime(),F2+0.2,0.5)
 for k in range(5): add(click(),56.7+k/4)
 add(coin(),56.36,0.7); add(chime(),57.4,0.6)
 out=np.clip(out,-1,1)
