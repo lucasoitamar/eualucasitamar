@@ -201,7 +201,7 @@ window.render=async function(t,frameSrc){
   // caption
   const c=TL.caps.find(c=>tr>=c[0]&&tr<c[1]);
   const hide=t<2.05||mode==="v"||t>=56.36;
-  $("cap").style.top=(mode==="a"||mode==="b")?"1660px":(mode==="f"?"1300px":"1350px");
+  $("cap").style.top=(mode==="a"||mode==="b")?"1660px":(mode==="f"?"1300px":(mode==="z"&&sg[2]>=1.8&&sg[3]>=1100?"1540px":"1350px"));
   $("cap").innerHTML=(c&&!hide)?`<span class="p">${fmt(c[2])}</span>`:"";
 };
 </script></body></html>
