@@ -1,21 +1,24 @@
-import numpy as np, wave, sys, importlib.util
-SR=44100; TOTAL=66.5
-spec=importlib.util.spec_from_file_location("b","../reels-heygen-petshop/sfx.py")
-# reuse generators by exec of the function section only
-src=open("../reels-heygen-petshop/sfx.py").read().split("W=whoosh(0.5)")[0].replace("TOTAL=23.9","TOTAL=66.5")
+import numpy as np, wave, sys
+src=open("../reels-heygen-petshop/sfx.py").read().split("W=whoosh(0.5)")[0].replace("TOTAL=23.9","TOTAL=58.2")
 exec(src)
 W=whoosh(0.5)
-cuts=[5.2,9.4,15.4,19.4,24.2,29.1,37.1,42.0,50.3,58.1,61.0]
-for at in cuts: add(W,at-0.12,0.9)
-for at in [1.6,6.18,14.36,15.74,16.84,18.32,22.92,26.4,28.18,40.64,51.26,58.42,59.58,61.12]: add(pop(),at)
-for at in [19.94,21.14,21.92]: add(W,at-0.1,0.5); add(pop(600),at+0.1,0.8)
-for at in [34.96,35.6,36.2]: add(ding(1568,0.4),at,0.6)
-add(riser(1.6),40.4,0.7); add(hit(),42.0,0.45); add(hit(),40.64,0.35)
-for at in [42.16,45.88,48.66]: add(W,at-0.1,0.6); add(pop(1200),at+0.15)
-add(chime(),47.52,0.5)
-for at in [53.34,53.92,55.06,55.66,56.54,57.56]: add(pop(1400),at,0.8)
-for k in range(5): add(click(),62.2+k/4)
-add(coin(),61.12,0.7); add(chime(),63.6,0.7)
+# gancho: boleto cai, contador, carimbo
+add(W,0.15,0.9); add(hit(),0.0,0.35)
+for k in range(10): add(click(),0.35+k*0.05,0.7)
+add(hit(),0.9,0.9); add(pop(300,0.15),0.9,1.0)
+cuts=[2.1,3.66,7.94,13.06,14.44,18.72,21.16,26.0,37.08,40.86,49.38,52.02,56.36]
+for at in cuts: add(W,at-0.12,0.8)
+for k in range(14): add(click(),4.36+k*0.05,0.6)
+add(pop(400),5.88,0.9)
+for at in [10.16,10.98,11.9]: add(ding(1568,0.4),at,0.6)
+for at in [2.52,13.4,19.9,20.3,21.6,38.6,39.75,46.9,50.2,51.05,52.1]: add(pop(),at)
+add(pop(600),15.4); add(hit(),16.3,0.35); add(pop(1200),17.5)
+for at in [23.3,41.8,44.7]: add(W,at-0.1,0.5)
+for k in range(20): add(click(),29.4+k*0.05,0.6)
+for at in [31.6,33.3]: add(W,at-0.1,0.6); add(pop(1200),at+0.15)
+add(chime(),33.5,0.5)
+for k in range(5): add(click(),56.7+k/4)
+add(coin(),56.36,0.7); add(chime(),57.4,0.6)
 out=np.clip(out,-1,1)
 w=wave.open(sys.argv[1],'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((out*32767).astype(np.int16).tobytes()); w.close(); print("ok")

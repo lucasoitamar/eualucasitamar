@@ -1,9 +1,12 @@
 import json
-END=66.0
-FIX={"distrava":"destrava","oito":"8","x":"X","8x,":"8X,","8x.":"8X.","8x":"8X","código":"Código","7":"7"}
+END=58.0
 W=[w for s in json.load(open('transcript.json')) for w in s['words']]
-words=[[round(a,2),round(b,2),FIX.get(t.strip(),t.strip())] for a,b,t in W]
-words[0][0]=0.2
+words=[]
+for a,b,t in W:
+    t=t.strip()
+    if t in ("$",",84","3"): continue
+    t={"R":"R$ 3,84"}.get(t,t)
+    words.append([round(a,2),round(b,2),t])
 caps=[];cur=[]
 for w in words:
     cur.append(w)
