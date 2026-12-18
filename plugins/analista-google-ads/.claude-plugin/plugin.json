@@ -1,0 +1,8 @@
+{
+  "name": "analista-google-ads",
+  "version": "0.1.0",
+  "description": "Analista de Google Ads da Código 8x: revisa as contas Google, acha termos e palavras que gastam sem converter, monta negativas e propõe ajustes para baixar o custo por contato.",
+  "author": {
+    "name": "Código 8x"
+  }
+}
