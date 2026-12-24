@@ -82,7 +82,7 @@ Título: Fale comigo agora
 Botão: Enviar mensagem
 Mensagem pronta: Oi Lucas, quero anunciar minha empresa.
 
-ANÚNCIO 7: anuncio-casos.mp4 (3 casos reais: público que compara ou teste contra o da farmácia)
+ANÚNCIO 7: anuncio-casos.mp4 (3 casos reais: etapa 3 do funil, no lugar do da farmácia)
 Texto:
 Três clientes nossos, três resultados de verdade:
 
@@ -97,7 +97,7 @@ Gestão a partir de R$ 1.000 por mês, fora a verba do anúncio.
 Toca no botão e me conta o que você vende.
 Título: Quanto custaria no seu negócio?
 Botão: Enviar mensagem
-Mensagem pronta: Oi Lucas, vi os 3 casos. Minha empresa é de ____ e eu vendo ____.
+Mensagem pronta: Oi Lucas, vi os 3 casos. Quero saber quanto custaria no meu negócio.
 
 MENSAGEM PRONTA DO WHATSAPP (anúncios 1, 2 e 3)
 Oi Lucas, vi o anúncio. Minha empresa é de ____ e eu vendo ____.
