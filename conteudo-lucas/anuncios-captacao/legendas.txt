@@ -82,5 +82,22 @@ Título: Fale comigo agora
 Botão: Enviar mensagem
 Mensagem pronta: Oi Lucas, quero anunciar minha empresa.
 
+ANÚNCIO 7: anuncio-casos.mp4 (3 casos reais: público que compara ou teste contra o da farmácia)
+Texto:
+Três clientes nossos, três resultados de verdade:
+
+💊 Farmácia de bairro: 812 conversas no WhatsApp em 90 dias, por menos de R$ 4 cada
+🎈 Decoração de festa infantil: 1.127 conversas em 2026, por menos de R$ 4 cada
+🛋️ Limpeza de estofados: 697 conversas em 10 meses, por menos de R$ 12 cada
+
+Cada negócio tem o seu custo, e o resultado muda de um pro outro. Quer saber quanto custaria no seu?
+
+Gestão a partir de R$ 1.000 por mês, fora a verba do anúncio.
+
+Toca no botão e me conta o que você vende.
+Título: Quanto custaria no seu negócio?
+Botão: Enviar mensagem
+Mensagem pronta: Oi Lucas, vi os 3 casos. Minha empresa é de ____ e eu vendo ____.
+
 MENSAGEM PRONTA DO WHATSAPP (anúncios 1, 2 e 3)
 Oi Lucas, vi o anúncio. Minha empresa é de ____ e eu vendo ____.
