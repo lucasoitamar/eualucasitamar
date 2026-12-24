@@ -9,7 +9,7 @@ Públicos cumulativos: cada etapa exige ter visto 50% ou mais de TODOS os vídeo
 | N3 | anuncio-farmacia | viu 1 e 2 | 4728267517409202 | 2288070331741629 |
 | N4 | anuncio-objecao | viu 1, 2 e 3 | 2243827786345053 | 1168591109503474 |
 | N5 | anuncio-decisao | viu 1, 2, 3 e 4 | 1481249900762583 | 4779845985580497 |
-| N6 | anuncio-proposta | viu 1, 2, 3, 4 e 5 | 1518692616797178 | 1484838157167388 |
+| N6 | anuncio-proposta | viu 1, 2, 3, 4 e 5 | 1179712917987625 | 1900333797807863 |
 
 Rascunho criado: campanha 120250905499570495, conjunto N1 120250905513920495, anúncio N1 120250905572230495.
 
