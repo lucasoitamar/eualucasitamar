@@ -39,5 +39,48 @@ Gestão a partir de R$ 1.000 por mês, fora a verba do anúncio.
 Título: Me chama no WhatsApp
 Botão: Enviar mensagem
 
-MENSAGEM PRONTA DO WHATSAPP (igual nos 3)
+ANÚNCIO 4: anuncio-objecao.mp4 (já pagou agência e não viu resultado)
+Texto:
+Já pagou alguém pra fazer anúncio e não viu resultado?
+
+Te mostraram quanto custou cada pessoa que te chamou no WhatsApp? Se não mostraram, você pagou no escuro.
+
+Aqui você vê quanto investiu, quantas pessoas chamaram e quanto custou cada uma.
+
+Toca no botão e me conta o que aconteceu. Eu olho e te falo o que eu faria diferente.
+
+Gestão a partir de R$ 1.000 por mês, fora a verba do anúncio.
+Título: Me conta o que aconteceu
+Botão: Enviar mensagem
+Mensagem pronta: Oi Lucas, já paguei anúncio e não vi resultado. Meu negócio é ____.
+
+ANÚNCIO 5: anuncio-decisao.mp4 (já conhece e ficou de pensar: SÓ remarketing)
+Texto:
+Ficou de pensar? Começar é simples:
+
+1. Você me conta o que vende e pra quem
+2. A gente monta o anúncio, com produto e oferta
+3. As pessoas te chamam no WhatsApp e você acompanha quanto custou cada uma
+
+A partir de R$ 1.000 por mês, fora a verba do anúncio.
+
+Toca no botão e me manda "quero começar". Se ficou dúvida, manda a dúvida.
+Título: Quero começar
+Botão: Enviar mensagem
+Mensagem pronta: Oi Lucas, quero começar.
+
+ANÚNCIO 6: anuncio-proposta.mp4 (proposta final: SÓ remarketing)
+Texto:
+Se você já entendeu que precisa de um profissional pra cuidar dos seus anúncios, fala com a gente.
+
+Aqui você vai aparecer e vai ter cliente te chamando no WhatsApp, pedindo orçamento.
+
+Gestão a partir de R$ 1.000 por mês, fora a verba do anúncio.
+
+Toca no botão e fala comigo agora.
+Título: Fale comigo agora
+Botão: Enviar mensagem
+Mensagem pronta: Oi Lucas, quero anunciar minha empresa.
+
+MENSAGEM PRONTA DO WHATSAPP (anúncios 1, 2 e 3)
 Oi Lucas, vi o anúncio. Minha empresa é de ____ e eu vendo ____.
