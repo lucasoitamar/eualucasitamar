@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Anúncios de captação Código 8x</title>
+<style>
+@font-face{font-family:Mont;src:url(__DIR__/fontes/montserrat-latin-wght-normal.woff2);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#080808;font-family:Mont,'Noto Color Emoji',sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden;background:#080808}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#shade{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
+.cut{position:absolute;inset:0;background:#080808;overflow:hidden}
+.cut:before{content:"";position:absolute;inset:-60px;background-image:linear-gradient(rgba(255,196,0,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,196,0,.07) 2px,transparent 2px);background-size:60px 60px}
+.el{position:absolute;transform-origin:50% 50%}
+/* tudo centralizado em x=480, dentro de 60..900 */
+.c{left:60px;width:840px;text-align:center}
+.stk{display:inline-block;background:#FFC400;color:#080808;font-weight:900;border-radius:22px;padding:18px 30px;box-shadow:0 14px 40px rgba(0,0,0,.55);line-height:1.08;white-space:nowrap}
+.dk{background:#080808;color:#fff;border:5px solid #FFC400}.wh{background:#fff;color:#111}.rd{background:#E53935;color:#fff}.gr{background:#25d366;color:#fff}
+.tit{font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-2px;text-shadow:0 8px 34px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8)}
+.y{color:#FFC400}.g{color:#25d366}
+.lab{font-weight:800;font-size:36px;letter-spacing:3px;color:#C7C7C7;text-transform:uppercase}
+.card{background:#141414;border:3px solid #333;border-radius:34px;padding:34px 38px;text-align:left}
+.rowx{display:flex;justify-content:space-between;align-items:center;font-size:38px;white-space:nowrap;font-weight:700;padding:24px 0;border-bottom:2px solid #2b2b2b}.rowx:last-child{border:0}.rowx b{font-weight:900}
+.notif{display:flex;align-items:center;gap:22px;background:#fff;color:#111;border-radius:30px;padding:18px 24px;text-align:left;box-shadow:0 16px 40px rgba(0,0,0,.5);font-size:36px;line-height:1.2}
+.notif b{display:block;font-weight:900}.ic{width:80px;height:80px;border-radius:20px;background:#25d366;display:grid;place-items:center;flex:0 0 80px}.ic svg{width:52px}
+.wbtn{display:inline-flex;align-items:center;gap:24px;background:#25d366;color:#fff;font-weight:900;font-size:50px;border-radius:70px;padding:28px 50px;white-space:nowrap;box-shadow:0 14px 50px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.18)}.wbtn svg{width:74px}
+#band{position:absolute;left:0;top:1228px;width:1080px;height:204px;background:#080808;border-top:6px solid #FFC400;border-bottom:6px solid #FFC400}
+#cap{position:absolute;left:60px;width:840px;bottom:500px;text-align:center;font-weight:800;line-height:1.22;text-wrap:balance}
+#cap span{display:inline-block;background:rgba(8,8,8,.8);padding:8px 24px;border-radius:16px}
+#cap b{white-space:nowrap;color:#FFC400;font-weight:900}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body><div id="stage"><img id="bg"><div id="shade"></div><div id="els"></div><div id="band"></div><div id="cap"></div><div id="flash"></div></div>
+<script>
+const AD="__AD__", TL=__TL__[AD]; window.TOTAL=TL.total;
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const N=n=>Math.round(n).toLocaleString('pt-BR');
+const cnt=(a,d,v0,v1)=>t=>N(v0+(v1-v0)*eo((t-a)/d));
+const $=id=>document.getElementById(id);
+const WA='<svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.200 19.600L3 29l6.600-1.700A13 13 0 1 0 16 3zm0 23.600a10.600 10.600 0 0 1-5.400-1.500l-.4-.2-3.900 1 1-3.800-.2-.4A10.600 10.600 0 1 1 16 26.600zm5.800-7.900c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.2-.7.100a8.700 8.700 0 0 1-4.300-3.800c-.3-.6.3-.5.900-1.700a.6.600 0 0 0 0-.5c-.1-.2-.7-1.800-1-2.400s-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.600 3.600 0 0 0-1.100 2.700 6.300 6.300 0 0 0 1.300 3.300 14.300 14.300 0 0 0 5.500 4.900c2 .9 2.800.900 3.800.8a3.300 3.300 0 0 0 2.200-1.500 2.700 2.700 0 0 0 .2-1.500c-.1-.2-.3-.3-.7-.5z"/></svg>';
+const msg=(n,x)=>`<div class="notif"><div class="ic">${WA}</div><div><b>${n}</b>${x}</div></div>`;
+// final igual nos 3 anúncios: preço e depois botão (tudo acima da cabeça, y 290..560)
+const fim=(p,b,end)=>[
+ {a:p,b:b-.1,top:292,an:"pop",h:`<div class="stk dk" style="padding:22px 44px"><div style="font-size:34px;font-weight:800;color:#C7C7C7">GESTÃO DOS SEUS ANÚNCIOS</div><div style="font-size:92px;color:#FFC400;letter-spacing:-3px"><span style="font-size:42px;letter-spacing:0;color:#fff">a partir de</span> R$ 1.000</div><div style="font-size:34px;font-weight:700">por mês + verba do anúncio</div></div>`},
+ {a:b,b:end,top:300,an:"pulse",h:`<div class="wbtn">${WA}Chamar no WhatsApp</div>`},
+ {a:b+.7,b:end,top:470,an:"pop",h:`<div class="stk" style="font-size:42px;padding:12px 28px">👇 toca no botão do anúncio</div>`}];
+// modes: z=[escala, x do rosto, y do rosto, alvo y]
+const F=[575,590], P=[450,780];
+const CF={
+indicacao:{cuts:[[0,"z",1.25,...P,830],[5.5,"z",1.55,...P,860],[8.13,"k"],[17.6,"z",1.35,...P,840],[20.2,"k"],[24.6,"z",1.6,...P,860],[26.9,"z",1.25,...P,830],[31.24,"z",1.45,...P,850]],
+ els:[
+ {a:-1,b:5.35,top:296,h:`<div class="tit" style="font-size:88px">E se a <span class="y">indicação</span><br>parar amanhã?</div>`},
+ {a:5.6,b:8.1,top:300,an:"pop",h:`<div class="stk wh" style="font-size:62px">🤝 indicação é ótima</div>`},
+ {a:7.1,b:8.1,top:430,an:"pop",h:`<div class="stk rd" style="font-size:62px">mas você não controla</div>`},
+ {a:8.13,b:10.13,cut:1,h:`<div class="el c lab" style="top:320px">no anúncio, você escolhe</div>`},
+ {a:8.3,b:10.13,top:430,an:"up",h:`<div class="card"><div class="rowx">📍 Onde aparece<b class="y">Barretos + 50 km</b></div><div class="rowx">💰 Quanto por dia<b class="y">você define</b></div><div class="rowx">🎯 Pra quem<b class="y">seu cliente</b></div></div>`},
+ {a:9.05,b:10.13,top:920,an:"pop",h:`<div class="stk gr" style="font-size:66px">● anúncio ligado</div>`},
+ {a:10.13,b:17.6,cut:1,h:`<div class="el c lab" style="top:310px">caso real · farmácia de bairro</div>`},
+ {a:11.6,b:17.6,top:390,an:"pop",h:t=>`<div class="tit y" style="font-size:270px;letter-spacing:-10px">${cnt(11.7,1.3,0,812)(t)}</div>`},
+ {a:13.0,b:17.6,top:665,an:"pop",h:`<div style="font-weight:900;font-size:58px">conversas no <span class="g">WhatsApp</span></div>`},
+ {a:14.35,b:17.6,top:745,an:"pop",h:`<div style="font-weight:800;font-size:46px;color:#C7C7C7">em 90 dias</div>`},
+ {a:12.2,b:15.5,top:860,an:"up",h:msg("Cliente","Oi! Esse combo ainda tem?")},{a:13.2,b:15.5,top:1010,an:"up",h:msg("Cliente","Vocês entregam no meu bairro?")},
+ {a:15.6,b:17.6,top:880,an:"pop",h:`<div class="stk" style="font-size:92px;padding:26px 44px"><div style="font-size:40px">menos de</div>R$ 4 cada uma</div>`},
+ {a:18.1,b:20.15,top:320,an:"pop",h:`<div class="stk dk" style="font-size:66px">Lucas <span class="y">· Código 8X</span><div style="font-size:36px;font-weight:700;color:#C7C7C7;margin-top:8px">anúncios pra empresa · Barretos-SP</div></div>`},
+ {a:20.2,b:24.6,cut:1,h:`<div class="el c lab" style="top:320px">você vê os números</div>`},
+ {a:20.4,b:24.6,top:420,an:"up",h:t=>`<div class="card"><div style="font-size:32px;color:#999;font-weight:700">Exemplo de relatório</div><div class="rowx">Investido no anúncio<b>R$ ${cnt(20.6,.8,0,900)(t)}</b></div><div class="rowx">Pessoas que chamaram<b>${cnt(21.2,.8,0,200)(t)}</b></div></div>`},
+ {a:22.2,b:24.6,top:830,an:"pop",h:`<div class="stk" style="font-size:96px;padding:26px 50px"><div style="font-size:38px">custo por pessoa</div>R$ 4,50</div>`},
+ {a:24.9,b:26.85,top:310,an:"pop",h:`<div class="stk wh" style="font-size:62px">✅ já vende</div>`},
+ {a:25.8,b:26.85,top:440,an:"pop",h:`<div class="stk" style="font-size:62px">📈 quer vender mais</div>`},
+ ...fim(27.4,31.24,99)]},
+farmacia:{band:28.6,cuts:[[0,"k"],[3.0,"z",1],[9.1,"k"],[12.17,"z",1.0],[14.6,"k"],[17.15,"z",1.0],[24.05,"k"],[28.6,"z",1.0],[33.9,"z",1.0],[38.0,"z",1.0]],
+ els:[
+ {a:-1,b:3.0,cut:1,h:`<div class="el c lab" style="top:310px">caso real · farmácia de bairro</div>`},
+ {a:-1,b:3.0,top:390,h:t=>`<div class="tit y" style="font-size:290px;letter-spacing:-10px">${cnt(-.35,1.5,0,812)(t)}</div><div style="font-weight:900;font-size:62px;margin-top:14px">conversas no <span class="g">WhatsApp</span></div>`},
+ {a:.7,b:3.0,top:850,an:"up",h:msg("Cliente","Oi, tem fralda P?")},{a:1.5,b:3.0,top:1010,an:"up",h:msg("Cliente","Quero o combo de R$ 20")},
+ {a:3.0,b:28.6,tag:1,h:`<div class="stk" style="font-size:40px;border-radius:12px;padding:0;width:710px;height:88px;line-height:88px">CASO REAL · FARMÁCIA</div>`},
+ {a:3.3,b:6.2,top:410,an:"pop",h:`<div class="stk dk" style="font-size:48px">menos de <span class="y">R$ 4</span> por conversa</div>`},
+ {a:6.5,b:9.05,top:410,an:"pop",h:`<div class="stk wh" style="font-size:62px">📍 Barretos-SP</div>`},
+ {a:9.1,b:12.17,cut:1,h:`<div class="el c lab" style="top:310px">1 · produto e preço</div>`},
+ {a:9.3,b:12.17,top:400,an:"up",h:`<div style="width:640px;margin:0 auto;border-radius:30px;overflow:hidden;background:#fff;color:#111;box-shadow:0 20px 60px #000"><div style="padding:20px 28px;text-align:left;font-weight:800;font-size:34px">farmácia do bairro<div style="font-size:26px;color:#777;font-weight:600">Patrocinado</div></div><div style="background:#FFC400;padding:40px 0 46px"><div style="font-size:110px;line-height:1.1">💊🧴</div><div style="font-weight:900;font-size:70px">COMBO</div><div style="font-weight:900;font-size:150px;line-height:1;letter-spacing:-5px">R$ 20</div></div><div style="background:#25d366;color:#fff;font-weight:900;font-size:40px;padding:26px 28px;display:flex;justify-content:space-between"><span>Enviar mensagem</span><span>→</span></div></div>`},
+ {a:12.4,b:14.55,top:410,an:"pop",h:`<div class="stk dk" style="font-size:42px">💊 combo <span class="y">R$ 20</span></div> <div class="stk dk" style="font-size:42px">🍼 linha bebê</div>`},
+ {a:14.6,b:17.15,cut:1,h:`<div class="el c lab" style="top:310px">o que não funciona</div>`},
+ {a:14.8,b:17.15,top:440,an:"pop",h:`<div class="stk wh" style="font-size:76px">post bonito</div>`},{a:15.3,b:17.15,top:600,an:"pop",h:`<div class="stk wh" style="font-size:76px">sem preço</div>`},{a:15.75,b:17.15,top:760,an:"pop",h:`<div class="stk wh" style="font-size:76px">sem oferta</div>`},
+ {a:16.2,b:17.15,top:950,an:"stamp",h:`<div style="display:inline-block;border:12px solid #E53935;color:#E53935;font-weight:900;font-size:100px;padding:6px 30px;border-radius:16px;white-space:nowrap">NÃO VENDE</div>`},
+ {a:17.4,b:19.7,top:410,an:"pop",h:`<div class="stk wh" style="font-size:40px">🖤 Black Friday</div> <div class="stk wh" style="font-size:40px">🎀 Outubro Rosa</div>`},
+ {a:19.9,b:22.85,top:410,an:"pop",h:`<div class="stk" style="font-size:66px">🏷️ + oferta clara</div>`},
+ {a:22.95,b:24.05,top:410,an:"pop",h:`<div class="stk dk" style="font-size:66px">e o <span class="y">terceiro</span>…</div>`},
+ {a:24.05,b:28.6,cut:1,h:`<div class="el c lab" style="top:310px">3 · tudo no whatsapp</div>`},
+ ...[["Oi, tem fralda P?",24.3],["Vocês entregam no Jardim?",24.9],["Quero o combo de R$ 20",25.5],["Vi o anúncio, ainda tem?",26.1]].map((m,i)=>({a:m[1],b:28.6,top:395+i*150,an:"up",h:msg("Cliente",m[0])})),
+ {a:26.6,b:28.6,top:1030,an:"pop",h:`<div class="stk" style="font-size:66px">🏪 o novo balcão</div>`},
+ {a:28.9,b:31.0,top:330,an:"pop",h:`<div class="stk wh" style="font-size:62px">não é só pra farmácia</div>`},
+ {a:31.1,b:33.85,top:310,an:"pop",h:`<div class="stk" style="font-size:54px">🛍️ loja</div>`},{a:32.2,b:33.85,top:425,an:"pop",h:`<div class="stk" style="font-size:54px">🩺 clínica</div> <div class="stk" style="font-size:54px">🔧 oficina</div>`},
+ ...fim(34.3,38.04,99)]},
+boleto:{cuts:[[0,"z",1.9,...F,900],[2.1,"z",1.5,...F,850],[3.66,"k"],[7.94,"k"],[12.98,"z",1.6,...F,860],[20.5,"k"],[28.63,"z",1.5,...F,850],[30.38,"z",1.9,...F,900],[33.46,"z",1.5,...F,850],[36.8,"z",1.75,...F,880],[41.0,"z",1.5,...F,850]],
+ els:[
+ {a:-1,b:3.6,top:296,h:`<div class="tit" style="font-size:104px">Seguidor<br><span class="y">não paga</span> boleto</div>`},
+ {a:.9,b:3.6,top:1130,an:"stamp",h:`<div style="display:inline-block;border:12px solid #E53935;color:#E53935;background:rgba(255,255,255,.93);font-weight:900;font-size:80px;padding:4px 28px;border-radius:16px">RECUSADO</div>`},
+ {a:3.66,b:7.94,cut:1,h:`<div class="el c lab" style="top:320px">perfil A</div>`},
+ {a:3.8,b:7.94,top:420,an:"pop",h:t=>`<div class="tit" style="font-size:210px;letter-spacing:-8px">${cnt(4.2,.8,0,10000)(t)}</div><div style="font-weight:800;font-size:58px;color:#C7C7C7">seguidores</div>`},
+ {a:5.95,b:7.94,top:800,an:"pop",h:`<div class="stk rd" style="font-size:110px;padding:26px 50px">0 vendas</div>`},
+ {a:7.94,b:12.98,cut:1,h:`<div class="el c lab" style="top:310px">perfil B</div>`},
+ {a:8.1,b:12.98,top:380,an:"pop",h:`<div class="tit y" style="font-size:190px;letter-spacing:-8px">300</div><div style="font-weight:800;font-size:54px;color:#C7C7C7">seguidores</div>`},
+ {a:10.0,b:12.98,top:700,an:"up",h:msg("Cliente","Oi! Quanto custa?")},{a:10.8,b:12.98,top:850,an:"up",h:msg("Cliente","Tem horário hoje?")},{a:11.8,b:12.98,top:1000,an:"up",h:msg("Cliente","Pode agendar pra mim")},
+ {a:13.1,b:16.2,top:320,an:"pop",h:`<div class="stk dk" style="font-size:66px">🔧 <span class="y">Tá no Jeito</span><div style="font-size:38px;font-weight:700;color:#C7C7C7;margin-top:8px">marido de aluguel · Barretos</div></div>`},
+ {a:16.3,b:20.45,top:310,an:"pop",h:`<div class="stk wh" style="font-size:52px">🏠 calhas</div> <div class="stk wh" style="font-size:52px">⚡ elétrica</div>`},
+ {a:18.6,b:20.45,top:425,an:"pop",h:`<div class="stk wh" style="font-size:38px">🚿 desentupimento e encanamento</div>`},
+ {a:20.5,b:28.63,cut:1,h:`<div class="el c lab" style="top:310px">caso real · Tá no Jeito</div>`},
+ {a:20.7,b:28.63,top:390,an:"up",h:`<div class="card" style="text-align:center;padding:28px"><span style="font-size:42px;font-weight:700">começou com </span><span class="y" style="font-size:80px;font-weight:900">350</span><span style="font-size:42px;font-weight:700"> seguidores</span></div>`},
+ {a:23.95,b:28.63,top:590,an:"pop",h:`<div style="font-weight:800;font-size:54px;color:#C7C7C7">em 6 meses</div>`},
+ {a:25.42,b:28.63,top:660,an:"pop",h:t=>`<div class="tit y" style="font-size:290px;letter-spacing:-10px">${cnt(25.45,1,0,545)(t)}</div><div style="font-weight:900;font-size:56px;margin-top:10px">pedidos de orçamento<br>no <span class="g">WhatsApp</span></div>`},
+ {a:28.9,b:33.4,top:300,an:"pop",h:`<div class="stk" style="font-size:54px">💰 o que paga as contas:</div>`},
+ {a:30.5,b:33.4,top:430,an:"pop",h:`<div class="stk gr" style="font-size:54px">gente te chamando</div>`},
+ {a:33.8,b:36.75,top:310,an:"pop",h:`<div class="stk wh" style="font-size:48px">quanto custa uma conversa<br>no <u>seu</u> negócio?</div>`},
+ ...fim(37.4,41.0,99)]}
+};
+const A=CF[AD]; window.CFG={cuts:A.cuts.map(c=>c[0]),els:A.els.filter(e=>!e.cut&&!e.tag&&e.a>0).map(e=>[e.a,e.an])};
+A.els.forEach(e=>{const d=document.createElement("div"); d.className=e.cut?"cut":"el c"; if(e.tag){d.style.cssText="left:125px;width:710px;top:292px";} else if(!e.cut)d.style.top=e.top+"px"; $("els").appendChild(d); e.d=d; if(typeof e.h!=="function")d.innerHTML=e.h;});
+window.render=async(t,src)=>{
+  const bg=$("bg"); let c=A.cuts[0]; for(const x of A.cuts) if(t>=x[0]-1e-6)c=x;
+  const face=c[1]==="z"; bg.style.display=$("shade").style.display=face?"block":"none";
+  if(face){ bg.src=src; await bg.decode(); let s=c[2];
+    if(c.length>3){ s*=1+.05*(1-eo((t-c[0])/.45))+.006*(t-c[0]); let tx=480-s*c[3], ty=c[5]-s*c[4];
+      tx=Math.min(0,Math.max(1080-1080*s,tx)); ty=Math.min(0,Math.max(1920-1920*s,ty)); bg.style.transform=`translate(${tx}px,${ty}px) scale(${s})`; }
+    else bg.style.transform="none"; }
+  $("shade").style.opacity=AD==="farmacia"?0:1;
+  for(const e of A.els){ const on=t>=e.a-1e-6&&t<e.b-1e-6; e.d.style.display=on?"block":"none"; if(!on)continue;
+    if(typeof e.h==="function") e.d.innerHTML=e.h(t); const u=t-e.a; let tf="",o=1;
+    if(e.an==="pop"||e.an==="pulse"){tf=`scale(${back((u+.034)/.32)})`; o=cl((u+.034)/.1); if(e.an==="pulse"&&u>.5)tf=`scale(${1+.035*Math.sin((u-.5)*7)})`;}
+    if(e.an==="up"){tf=`translateY(${(1-eo(u/.35))*90}px)`;o=cl((u+.034)/.18);}
+    if(e.an==="stamp"){tf=`rotate(-7deg) scale(${1+1.6*(1-eo(u/.18))})`;o=cl((u+.034)/.08);}
+    e.d.style.transform=tf; e.d.style.opacity=o; }
+  let f=0; for(const x of A.cuts) if(x[0]>0&&t>=x[0]&&t<x[0]+.14) f=.4*(1-(t-x[0])/.14); $("flash").style.opacity=f;
+  $("band").style.display=(A.band&&t<A.band&&face)?"block":"none";
+  const k=TL.caps.find(k=>t>=k[0]&&t<k[1]), cap=$("cap");
+  cap.innerHTML=k?`<span>${k[2].replace(/\*([^*]+)\*/g,"<b>$1</b>")}</span>`:"";
+  if(k){const sp=cap.firstChild; let z=62; sp.style.whiteSpace="nowrap"; cap.style.fontSize=z+"px"; while(sp.offsetWidth>840&&z>50){z-=2;cap.style.fontSize=z+"px";} if(sp.offsetWidth>840){sp.style.whiteSpace="normal";}
+    const inBand=$("band").style.display==="block"; sp.style.background=inBand||!face?"none":""; cap.style.bottom=inBand?(1920-1330-sp.offsetHeight/2)+"px":"500px"; }
+};
+</script></body></html>
